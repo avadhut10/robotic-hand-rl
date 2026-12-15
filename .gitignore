@@ -1,0 +1,18 @@
+# Virtual environment & Python cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Large training logs, checkpoints, and bundles
+logs/
+models/checkpoints/
+saved_runs/
+rl_hand_project_colab.zip
+results/video_frames/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,10 @@
+mujoco
+gymnasium
+gymnasium-robotics
+stable-baselines3[extra]
+tensorboard
+torch
+numpy
+matplotlib
+pandas
+trimesh

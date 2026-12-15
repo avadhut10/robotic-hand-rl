@@ -1,0 +1,26 @@
+{
+  "power": {
+    "mean_return": -49.41,
+    "mean_length": 132.2,
+    "grasp_success_rate": 0.0,
+    "sustained_hold_rate": 0.0
+  },
+  "tripod": {
+    "mean_return": -62.79,
+    "mean_length": 131.8,
+    "grasp_success_rate": 0.0,
+    "sustained_hold_rate": 0.0
+  },
+  "pinch": {
+    "mean_return": -81.99,
+    "mean_length": 130.4,
+    "grasp_success_rate": 0.0,
+    "sustained_hold_rate": 0.0
+  },
+  "lateral": {
+    "mean_return": 2.93,
+    "mean_length": 130.8,
+    "grasp_success_rate": 0.0,
+    "sustained_hold_rate": 0.0
+  }
+}
