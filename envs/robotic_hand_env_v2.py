@@ -175,6 +175,9 @@ class RoboticHandEnvV2(gym.Env):
         self._action_delay = 0
         self._act_queue: deque[np.ndarray] = deque(maxlen=4)
         self._pulse_events: list[tuple[int, int, np.ndarray]] = []
+        self._target_tilt_deg = 0.0
+        self._target_tilt_az = 0.0
+        self._instant_tilt = False
         self._renderer: mujoco.Renderer | None = None
 
     def _apply_gravity_tilt(self, tilt_deg: float, azimuth_rad: float) -> None:
@@ -369,10 +372,12 @@ class RoboticHandEnvV2(gym.Env):
             else req_grasp
         )
 
-        # Gravity tilt
-        tilt_deg = float(opts.get("tilt_deg", self.np_random.uniform(0.0, self.max_tilt_deg)))
-        tilt_az = float(opts.get("tilt_az", self.np_random.uniform(0.0, 2 * np.pi)))
-        self._apply_gravity_tilt(tilt_deg, tilt_az)
+        # Gravity tilt: start at 0 deg while hand closes (steps 0..35), then ramp to target tilt (steps 35..65)
+        self._target_tilt_deg = float(opts.get("tilt_deg", self.np_random.uniform(0.0, self.max_tilt_deg)))
+        self._target_tilt_az = float(opts.get("tilt_az", self.np_random.uniform(0.0, 2 * np.pi)))
+        self._instant_tilt = bool(opts.get("instant_tilt", False))
+        init_tilt = self._target_tilt_deg if self._instant_tilt else 0.0
+        self._apply_gravity_tilt(init_tilt, self._target_tilt_az)
 
         # Schedule 1-2 external force pulses (0.1s = 5 control steps)
         self._pulse_events = []
@@ -431,7 +436,7 @@ class RoboticHandEnvV2(gym.Env):
         for _ in range(4):
             self._obs_queue.append(obs.copy())
             self._act_queue.append(self._target_ctrl.copy())
-        return obs, {"object_type": self._active_obj, "grasp_mode": self._active_grasp, "tilt_deg": tilt_deg}
+        return obs, {"object_type": self._active_obj, "grasp_mode": self._active_grasp, "tilt_deg": self._target_tilt_deg}
 
     def step(
         self, action: np.ndarray
@@ -453,6 +458,11 @@ class RoboticHandEnvV2(gym.Env):
         self._act_queue.append(self._target_ctrl.copy())
         applied_ctrl = self._act_queue[-1 - min(self._action_delay, len(self._act_queue) - 1)]
         self.data.ctrl[:] = applied_ctrl
+
+        # Post-grasp gravity tilt ramp (steps 35..65) so hand can close before inversion
+        if not self._instant_tilt and self._target_tilt_deg > 0.0:
+            ramp = float(np.clip((self._step_count - 35) / 30.0, 0.0, 1.0))
+            self._apply_gravity_tilt(ramp * self._target_tilt_deg, self._target_tilt_az)
 
         # External disturbance pulses via xfrc_applied
         ameta = self._obj_meta[self._active_obj]

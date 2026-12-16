@@ -34,7 +34,7 @@ def test_t1_constant_close_fails_power() -> None:
 def test_t2_open_hand_drops_or_fails() -> None:
     """T2: open hand -> episode terminates or fails without success."""
     env = RoboticHandEnvV2(grasp_mode="power", max_tilt_deg=45.0)
-    env.reset(seed=1, options={"tilt_deg": 45.0})
+    env.reset(seed=1, options={"tilt_deg": 45.0, "instant_tilt": True})
     action = np.array([-1.0, -1.0, -1.0, -1.0, -1.0, -1.0], dtype=np.float32)
     terminated = False
     any_success = False
@@ -93,14 +93,14 @@ def test_t4_obs_finite_random_10k() -> None:
 def test_t5_gravity_tilt_180_palm_frame() -> None:
     """T5: gravity tilt 180 deg drops ball from open palm."""
     env = RoboticHandEnvV2(grasp_mode="power")
-    obs, info = env.reset(seed=2, options={"tilt_deg": 180.0})
+    obs, info = env.reset(seed=2, options={"tilt_deg": 180.0, "instant_tilt": True})
     # Gravity vector in palm frame should point opposite to 0-deg case
     g_palm_180 = obs[-3:]
     env.reset(seed=2, options={"tilt_deg": 0.0})
     g_palm_0 = env._gravity_in_palm_frame()
     assert np.dot(g_palm_180, g_palm_0) < -0.9, "Gravity tilt not applied in palm frame!"
 
-    env.reset(seed=2, options={"tilt_deg": 180.0})
+    env.reset(seed=2, options={"tilt_deg": 180.0, "instant_tilt": True})
     terminated = False
     for _ in range(100):
         _, _, term, trunc, _ = env.step(np.zeros(6, dtype=np.float32))
