@@ -106,6 +106,10 @@ def make_env(
     env_version: str,
     grasp_mode: str,
     privileged_contacts: bool = False,
+    object_type: str = "sphere",
+    max_tilt_deg: float = 0.0,
+    pulse_max: float = 0.0,
+    domain_rand: bool = False,
 ):
     def _init():
         os.environ["OMP_NUM_THREADS"] = "1"
@@ -113,10 +117,14 @@ def make_env(
         if env_version == "v2":
             from envs.robotic_hand_env_v2 import RoboticHandEnvV2
 
+            pulse_range = (0.5, pulse_max) if pulse_max > 0 else (0.0, 0.0)
             env = RoboticHandEnvV2(
-                object_type="sphere",
+                object_type=object_type,
                 grasp_mode=grasp_mode,
                 privileged_contacts=privileged_contacts,
+                max_tilt_deg=max_tilt_deg,
+                pulse_range=pulse_range,
+                domain_rand=domain_rand,
             )
         else:
             from envs.robotic_hand_env import RoboticHandEnv
@@ -142,6 +150,10 @@ def main() -> None:
     parser.add_argument("--eval-freq", type=int, default=25_000)
     parser.add_argument("--eval-episodes", type=int, default=20)
     parser.add_argument("--privileged-contacts", action="store_true")
+    parser.add_argument("--object-type", default="sphere")
+    parser.add_argument("--max-tilt-deg", type=float, default=0.0)
+    parser.add_argument("--pulse-max", type=float, default=0.0)
+    parser.add_argument("--domain-rand", action="store_true")
     parser.add_argument("--target-success", type=float, default=0.0)
     parser.add_argument("--patience", type=int, default=3)
     parser.add_argument("--resume", type=Path, default=None, help="Resume from an existing run directory")
@@ -173,7 +185,16 @@ def main() -> None:
     (run_dir / "config.json").write_text(json.dumps(config, indent=2, default=str), encoding="utf-8")
 
     env_fns = [
-        make_env(args.seed + i, args.env_version, args.grasp_mode, args.privileged_contacts)
+        make_env(
+            args.seed + i,
+            args.env_version,
+            args.grasp_mode,
+            args.privileged_contacts,
+            args.object_type,
+            args.max_tilt_deg,
+            args.pulse_max,
+            args.domain_rand,
+        )
         for i in range(args.n_envs)
     ]
     vec_cls = SubprocVecEnv if args.n_envs > 1 else DummyVecEnv
@@ -190,7 +211,18 @@ def main() -> None:
         train_env = VecNormalize(base_train_env, norm_obs=True, norm_reward=False, clip_obs=10.0)
 
     eval_env = DummyVecEnv(
-        [make_env(args.seed + 1000, args.env_version, args.grasp_mode, args.privileged_contacts)]
+        [
+            make_env(
+                args.seed + 1000,
+                args.env_version,
+                args.grasp_mode,
+                args.privileged_contacts,
+                args.object_type,
+                args.max_tilt_deg,
+                args.pulse_max,
+                args.domain_rand,
+            )
+        ]
     )
     eval_env = VecNormalize(eval_env, norm_obs=True, norm_reward=False, training=False, clip_obs=10.0)
 
