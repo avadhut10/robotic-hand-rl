@@ -17,11 +17,11 @@
     <light pos="0.2 -0.2 0.8" dir="-0.2 0.2 -1" directional="true"/>
     <geom name="floor" size="0 0 0.05" type="plane" material="groundplane" contype="1" conaffinity="1"/>
 
-    <!-- 1. Spherical object (tennis ball, 6.4cm diameter) centered between thumb, index, and middle -->
-    <body name="obj_sphere" pos="0.010 0.025 0.095">
+    <!-- 1. Spherical object (48mm ball) centered in 5-finger workspace -->
+    <body name="obj_sphere" pos="-0.002 -0.008 0.088">
       <freejoint name="obj_sphere_joint"/>
       <inertial pos="0 0 0" mass="0.06" diaginertia="2.5e-5 2.5e-5 2.5e-5"/>
-      <geom name="obj_sphere_geom" type="sphere" size="0.032" friction="1.4 0.005 0.0001" rgba="0.95 0.55 0.15 1" contype="1" conaffinity="1"/>
+      <geom name="obj_sphere_geom" type="sphere" size="0.024" friction="1.4 0.005 0.0001" condim="4" rgba="0.95 0.55 0.15 1" contype="1" conaffinity="1"/>
       <site name="obj_sphere_site" pos="0 0 0" size="0.004" rgba="1 1 0 1"/>
     </body>
 

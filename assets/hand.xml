@@ -8,13 +8,16 @@
       <geom type="mesh" contype="0" conaffinity="0" group="2" rgba="0.82 0.84 0.88 1"/>
     </default>
     <default class="collision_geom">
-      <geom contype="1" conaffinity="1" group="3" friction="1.0 0.005 0.0001" rgba="0.9 0.3 0.2 0.25"/>
+      <geom contype="1" conaffinity="1" group="3" friction="1.0 0.005 0.0001" condim="4" rgba="0.9 0.3 0.2 0.25"/>
+    </default>
+    <default class="pad_geom">
+      <geom type="sphere" size="0.008" contype="1" conaffinity="1" group="3" friction="1.5 0.005 0.0001" condim="4" rgba="0.2 0.8 0.3 0.4"/>
     </default>
     <default class="finger_joint">
       <joint type="hinge" damping="0.08" armature="0.003" stiffness="0.05" limited="true"/>
     </default>
     <default class="servo_actuator">
-      <position kp="2.5" kv="0.3" ctrllimited="true" ctrlrange="0 1.35" forcerange="-0.8 0.8"/>
+      <position kp="2.5" kv="0.3" ctrllimited="true" ctrlrange="0 1.60" forcerange="-0.8 0.8"/>
     </default>
   </default>
 
@@ -49,25 +52,26 @@
       <!-- DOF 1: Sideways rotation around vertical servo shaft (palm Y-axis) -->
       <body name="thumb_abd_link" pos="0.005 -0.065 -0.032">
         <inertial pos="0 0 0" mass="0.010" diaginertia="2e-6 2e-6 2e-6"/>
-        <joint name="thumb_abd" class="finger_joint" axis="0 -1 0" range="0.0 1.0"/>
+        <joint name="thumb_abd" class="finger_joint" axis="0 -1 0" range="-0.3 1.2"/>
         <geom type="cylinder" size="0.007 0.008" pos="0 -0.006 0" euler="1.5708 0 0" rgba="0.15 0.15 0.15 1" contype="0" conaffinity="0"/>
 
         <!-- DOF 2: Contract/Expand (Flexion/Extension) along T0_1 -> T0_2 -> T0_3 -->
-        <body name="thumb_proximal" pos="0 0 -0.004" euler="-0.55 0.10 0.65">
+        <body name="thumb_proximal" pos="0 0 -0.004" euler="-0.35 0.10 0.90">
           <inertial pos="-0.002 0.022 0.005" mass="0.025" diaginertia="1e-5 5e-6 1e-5"/>
-          <joint name="thumb_mcp" class="finger_joint" axis="0 0 -1" range="0 1.35"/>
+          <joint name="thumb_mcp" class="finger_joint" axis="0 0 -1" range="0 1.45"/>
           <geom class="visual_mesh" mesh="T0_1"/>
           <geom class="collision_geom" type="capsule" fromto="-0.002 0.005 0.005 -0.002 0.042 0.005" size="0.009"/>
           <body name="thumb_middle" pos="0 0.045 0">
             <inertial pos="-0.002 0.018 0.006" mass="0.020" diaginertia="8e-6 4e-6 8e-6"/>
-            <joint name="thumb_pip" class="finger_joint" axis="0 0 -1" range="0 1.35"/>
+            <joint name="thumb_pip" class="finger_joint" axis="0 0 -1" range="0 1.45"/>
             <geom class="visual_mesh" mesh="T0_2"/>
             <geom class="collision_geom" type="capsule" fromto="-0.002 0.004 0.005 -0.002 0.036 0.005" size="0.008"/>
             <body name="thumb_distal" pos="0 0.038 0">
               <inertial pos="-0.002 0.014 0.006" mass="0.015" diaginertia="5e-6 3e-6 5e-6"/>
-              <joint name="thumb_dip" class="finger_joint" axis="0 0 -1" range="0 1.25"/>
+              <joint name="thumb_dip" class="finger_joint" axis="0 0 -1" range="0 1.35"/>
               <geom class="visual_mesh" mesh="T0_3"/>
               <geom class="collision_geom" type="capsule" fromto="-0.002 0.003 0.005 -0.002 0.028 0.005" size="0.007"/>
+              <geom name="thumb_pad" class="pad_geom" pos="-0.002 0.030 0.005"/>
               <site name="thumb_tip" pos="-0.002 0.032 0.005" size="0.004" rgba="1 0 0 0.8"/>
             </body>
           </body>
@@ -78,7 +82,7 @@
       <!-- euler="0 1.5708 0" maps -X (hollow) -> -Z (front of palm) and +X (dorsal) -> +Z (back of palm) -->
       <body name="index_proximal" pos="0.000 0.000 -0.006" euler="0 1.5708 0.06">
         <inertial pos="-0.002 0.022 0.005" mass="0.025" diaginertia="1e-5 5e-6 1e-5"/>
-        <joint name="index_mcp" class="finger_joint" axis="0 0 -1" range="0 1.45"/>
+        <joint name="index_mcp" class="finger_joint" axis="0 0 -1" range="0 1.65"/>
         <geom class="visual_mesh" mesh="T1_0"/>
         <geom class="collision_geom" type="capsule" fromto="-0.002 0.005 0.005 -0.002 0.043 0.005" size="0.009"/>
         <body name="index_middle" pos="0 0.046 0">
@@ -91,6 +95,7 @@
             <joint name="index_dip" class="finger_joint" axis="0 0 -1" range="0 1.25"/>
             <geom class="visual_mesh" mesh="T1_2"/>
             <geom class="collision_geom" type="capsule" fromto="-0.002 0.003 0.005 -0.002 0.022 0.005" size="0.007"/>
+            <geom name="index_pad" class="pad_geom" pos="-0.002 0.024 0.005"/>
             <site name="index_tip" pos="-0.002 0.025 0.005" size="0.004" rgba="1 0 0 0.8"/>
           </body>
         </body>
@@ -99,7 +104,7 @@
       <!-- ==================== MIDDLE FINGER (T2) ==================== -->
       <body name="middle_proximal" pos="0.022 0.004 -0.004" euler="0 1.5708 0">
         <inertial pos="-0.002 0.023 0.005" mass="0.026" diaginertia="1e-5 5e-6 1e-5"/>
-        <joint name="middle_mcp" class="finger_joint" axis="0 0 -1" range="0 1.45"/>
+        <joint name="middle_mcp" class="finger_joint" axis="0 0 -1" range="0 1.65"/>
         <geom class="visual_mesh" mesh="T2_0"/>
         <geom class="collision_geom" type="capsule" fromto="-0.002 0.005 0.005 -0.002 0.045 0.005" size="0.009"/>
         <body name="middle_middle" pos="0 0.048 0">
@@ -112,6 +117,7 @@
             <joint name="middle_dip" class="finger_joint" axis="0 0 -1" range="0 1.25"/>
             <geom class="visual_mesh" mesh="T2_2"/>
             <geom class="collision_geom" type="capsule" fromto="-0.002 0.003 0.005 -0.002 0.023 0.005" size="0.007"/>
+            <geom name="middle_pad" class="pad_geom" pos="-0.002 0.025 0.005"/>
             <site name="middle_tip" pos="-0.002 0.026 0.005" size="0.004" rgba="1 0 0 0.8"/>
           </body>
         </body>
@@ -120,7 +126,7 @@
       <!-- ==================== RING FINGER (T3) ==================== -->
       <body name="ring_proximal" pos="0.043 -0.002 -0.006" euler="0 1.5708 -0.09">
         <inertial pos="-0.002 0.022 0.005" mass="0.025" diaginertia="1e-5 5e-6 1e-5"/>
-        <joint name="ring_mcp" class="finger_joint" axis="0 0 -1" range="0 1.45"/>
+        <joint name="ring_mcp" class="finger_joint" axis="0 0 -1" range="0 1.65"/>
         <geom class="visual_mesh" mesh="T3_0"/>
         <geom class="collision_geom" type="capsule" fromto="-0.002 0.005 0.005 -0.002 0.043 0.005" size="0.009"/>
         <body name="ring_middle" pos="0 0.046 0">
@@ -133,6 +139,7 @@
             <joint name="ring_dip" class="finger_joint" axis="0 0 -1" range="0 1.25"/>
             <geom class="visual_mesh" mesh="T3_2"/>
             <geom class="collision_geom" type="capsule" fromto="-0.002 0.003 0.005 -0.002 0.022 0.005" size="0.007"/>
+            <geom name="ring_pad" class="pad_geom" pos="-0.002 0.024 0.005"/>
             <site name="ring_tip" pos="-0.002 0.025 0.005" size="0.004" rgba="1 0 0 0.8"/>
           </body>
         </body>
@@ -141,7 +148,7 @@
       <!-- ==================== PINKY FINGER (T4) ==================== -->
       <body name="pinky_proximal" pos="0.061 -0.015 -0.008" euler="0 1.5708 -0.20">
         <inertial pos="-0.002 0.020 0.005" mass="0.020" diaginertia="8e-6 4e-6 8e-6"/>
-        <joint name="pinky_mcp" class="finger_joint" axis="0 0 -1" range="0 1.45"/>
+        <joint name="pinky_mcp" class="finger_joint" axis="0 0 -1" range="0 1.65"/>
         <geom class="visual_mesh" mesh="T4_0"/>
         <geom class="collision_geom" type="capsule" fromto="-0.002 0.005 0.005 -0.002 0.038 0.005" size="0.008"/>
         <body name="pinky_middle" pos="0 0.041 0">
@@ -154,6 +161,7 @@
             <joint name="pinky_dip" class="finger_joint" axis="0 0 -1" range="0 1.25"/>
             <geom class="visual_mesh" mesh="T4_2"/>
             <geom class="collision_geom" type="capsule" fromto="-0.002 0.003 0.005 -0.002 0.020 0.005" size="0.006"/>
+            <geom name="pinky_pad" class="pad_geom" pos="-0.002 0.022 0.005"/>
             <site name="pinky_tip" pos="-0.002 0.023 0.005" size="0.004" rgba="1 0 0 0.8"/>
           </body>
         </body>
@@ -188,7 +196,7 @@
 
   <!-- 6 actuated servo channels: 2-DOF thumb (abduction + flexion) + 4 fingers -->
   <actuator>
-    <position name="act_thumb_abd" class="servo_actuator" joint="thumb_abd" ctrlrange="0.0 1.0"/>
+    <position name="act_thumb_abd" class="servo_actuator" joint="thumb_abd" ctrlrange="-0.3 1.2"/>
     <position name="act_thumb_flex" class="servo_actuator" joint="thumb_mcp"/>
     <position name="act_index" class="servo_actuator" joint="index_mcp"/>
     <position name="act_middle" class="servo_actuator" joint="middle_mcp"/>
