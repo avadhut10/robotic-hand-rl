@@ -144,6 +144,7 @@ def main() -> None:
     parser.add_argument("--privileged-contacts", action="store_true")
     parser.add_argument("--target-success", type=float, default=0.0)
     parser.add_argument("--patience", type=int, default=3)
+    parser.add_argument("--resume", type=Path, default=None, help="Resume from an existing run directory")
     args = parser.parse_args()
 
     # Learner threads = 4 (workers use 1 thread each)
@@ -176,8 +177,17 @@ def main() -> None:
         for i in range(args.n_envs)
     ]
     vec_cls = SubprocVecEnv if args.n_envs > 1 else DummyVecEnv
-    train_env = vec_cls(env_fns)
-    train_env = VecNormalize(train_env, norm_obs=True, norm_reward=False, clip_obs=10.0)
+    base_train_env = vec_cls(env_fns)
+
+    if args.resume is not None:
+        vn_file = args.resume / "final_vecnormalize.pkl"
+        if not vn_file.exists():
+            vn_file = args.resume / "best_vecnormalize.pkl"
+        train_env = VecNormalize.load(str(vn_file), base_train_env)
+        train_env.training = True
+        train_env.norm_reward = False
+    else:
+        train_env = VecNormalize(base_train_env, norm_obs=True, norm_reward=False, clip_obs=10.0)
 
     eval_env = DummyVecEnv(
         [make_env(args.seed + 1000, args.env_version, args.grasp_mode, args.privileged_contacts)]
@@ -208,8 +218,19 @@ def main() -> None:
 
     grad_steps = max(1, int(args.n_envs * args.utd))
     policy_kwargs = dict(net_arch=[256, 256])
+    algo_cls = {"sac": SAC, "td3": TD3, "ppo": PPO}[args.algo]
 
-    if args.algo == "sac":
+    if args.resume is not None:
+        m_file = args.resume / "final_model.zip"
+        if not m_file.exists():
+            m_file = args.resume / "best_model.zip"
+        model = algo_cls.load(
+            str(m_file),
+            env=train_env,
+            device=args.device,
+            tensorboard_log=str(tb_dir),
+        )
+    elif args.algo == "sac":
         model = SAC(
             "MlpPolicy",
             train_env,
@@ -273,6 +294,7 @@ def main() -> None:
         total_timesteps=args.total_steps,
         callback=CallbackList([eval_cb, ckpt_cb]),
         tb_log_name="sac" if args.algo == "sac" else args.algo,
+        reset_num_timesteps=(args.resume is None),
         progress_bar=False,
     )
     elapsed = time.perf_counter() - t0
