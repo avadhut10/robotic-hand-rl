@@ -1,0 +1,29 @@
+[
+  {
+    "policy": "open_hand",
+    "episodes": 50,
+    "success_rate": 0.0,
+    "mean_max_hold_steps": 0.0,
+    "drop_rate": 0.0,
+    "mean_n_digits": 0.0,
+    "mean_normal_force_N": 0.0
+  },
+  {
+    "policy": "constant_close",
+    "episodes": 50,
+    "success_rate": 0.0,
+    "mean_max_hold_steps": 0.0,
+    "drop_rate": 0.0,
+    "mean_n_digits": 2.0,
+    "mean_normal_force_N": 2.944
+  },
+  {
+    "policy": "ramp_close_thumb_first",
+    "episodes": 50,
+    "success_rate": 1.0,
+    "mean_max_hold_steps": 54.84,
+    "drop_rate": 0.0,
+    "mean_n_digits": 3.0,
+    "mean_normal_force_N": 5.356
+  }
+]
