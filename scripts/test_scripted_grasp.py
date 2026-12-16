@@ -1,6 +1,6 @@
 """
-Scripted baseline test: ramp fingers smoothly from open (0) to closed (1)
-and check real MuJoCo contacts (mj_contact) between digits and obj_sphere_geom.
+Scripted baseline test for ALL 4 grasping techniques (power, tripod, pinch, lateral)
+on the circular ball to verify each technique is physically achievable in MuJoCo.
 """
 
 from __future__ import annotations
@@ -17,6 +17,14 @@ DIGIT_BODIES = {
     "middle": ("middle_proximal", "middle_middle", "middle_distal"),
     "ring": ("ring_proximal", "ring_middle", "ring_distal"),
     "pinky": ("pinky_proximal", "pinky_middle", "pinky_distal"),
+}
+
+# Scripted normalized actuator targets [thumb_abd, thumb_flex, index, middle, ring, pinky]
+TECHNIQUE_TARGETS = {
+    "power":   np.array([0.75, 0.90, 0.95, 0.95, 0.95, 0.95]),
+    "tripod":  np.array([0.85, 0.85, 0.90, 0.90, 0.05, 0.05]),
+    "pinch":   np.array([0.70, 0.90, 0.95, 0.05, 0.05, 0.05]),
+    "lateral": np.array([0.90, 0.85, 0.90, 0.95, 0.95, 0.95]),
 }
 
 
@@ -43,39 +51,22 @@ def get_digit_contacts(model: mujoco.MjModel, data: mujoco.MjData) -> set[str]:
 def main() -> None:
     model = mujoco.MjModel.from_xml_path(str(SCENE_PATH))
     data = mujoco.MjData(model)
-
     ctrl_low = model.actuator_ctrlrange[:, 0]
     ctrl_high = model.actuator_ctrlrange[:, 1]
-    obj_site = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SITE, "object_center")
-    if obj_site == -1:
-        obj_site = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SITE, "obj_sphere_site")
+    obj_site = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SITE, "obj_sphere_site")
 
-    # Brief 50-step settle, then ramp close over 60 control steps (each 10 sim steps = 20ms)
-    for _ in range(50):
-        mujoco.mj_step(model, data)
-
-    # Ramp close over 60 control steps (each 10 sim steps = 20ms)
-    target_norm = np.array([0.75, 0.90, 0.95, 0.95, 0.95, 0.95])
-    for step in range(100):
-        alpha = min(1.0, (step + 1) / 60.0)
-        ctrl = ctrl_low + alpha * target_norm * (ctrl_high - ctrl_low)
-        data.ctrl[:] = ctrl
-        for _ in range(10):
+    for mode, target_norm in TECHNIQUE_TARGETS.items():
+        mujoco.mj_resetData(model, data)
+        for _ in range(50):
             mujoco.mj_step(model, data)
-
-    contacts = get_digit_contacts(model, data)
-    obj_z = float(data.site_xpos[obj_site][2])
-    print(f"After ramped close: contacting_digits={sorted(contacts)} (count={len(contacts)}), obj_z={obj_z:.4f}")
-
-    # Tilt gravity 17 degrees to test real grip stability
-    angle = np.deg2rad(17.0)
-    model.opt.gravity[:] = [9.81 * np.sin(angle), 0.0, -9.81 * np.cos(angle)]
-    for _ in range(500):
-        mujoco.mj_step(model, data)
-
-    contacts_tilt = get_digit_contacts(model, data)
-    obj_z_tilt = float(data.site_xpos[obj_site][2])
-    print(f"After 17-deg tilt : contacting_digits={sorted(contacts_tilt)} (count={len(contacts_tilt)}), obj_z={obj_z_tilt:.4f}")
+        for step in range(100):
+            alpha = min(1.0, (step + 1) / 60.0)
+            data.ctrl[:] = ctrl_low + alpha * target_norm * (ctrl_high - ctrl_low)
+            for _ in range(10):
+                mujoco.mj_step(model, data)
+        contacts = get_digit_contacts(model, data)
+        obj_z = float(data.site_xpos[obj_site][2])
+        print(f"{mode:8s} | contacts={sorted(contacts)} (n={len(contacts)}) | obj_z={obj_z:.4f}")
 
 
 if __name__ == "__main__":

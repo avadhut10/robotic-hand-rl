@@ -30,10 +30,10 @@ DIGIT_BODIES = {
 DIGIT_NAMES = ("thumb", "index", "middle", "ring", "pinky")
 
 OBJECT_CONFIG = {
-    "sphere": {"body": "obj_sphere", "joint": "obj_sphere_joint", "geom": "obj_sphere_geom", "site": "obj_sphere_site", "spawn_pos": (-0.006, 0.035, 0.095), "park": (0.50, -0.30, 0.03)},
-    "cylinder": {"body": "obj_cylinder", "joint": "obj_cylinder_joint", "geom": "obj_cylinder_geom", "site": "obj_cylinder_site", "spawn_pos": (-0.006, 0.035, 0.110), "park": (0.50, 0.00, 0.045)},
-    "box": {"body": "obj_box", "joint": "obj_box_joint", "geom": "obj_box_geom", "site": "obj_box_site", "spawn_pos": (-0.006, 0.035, 0.092), "park": (0.50, 0.15, 0.03)},
-    "flat": {"body": "obj_flat", "joint": "obj_flat_joint", "geom": "obj_flat_geom", "site": "obj_flat_site", "spawn_pos": (-0.006, 0.035, 0.100), "park": (0.50, -0.15, 0.035)},
+    "sphere": {"body": "obj_sphere", "joint": "obj_sphere_joint", "geom": "obj_sphere_geom", "site": "obj_sphere_site", "spawn_pos": (0.010, 0.025, 0.095), "park": (0.50, -0.30, 0.03)},
+    "cylinder": {"body": "obj_cylinder", "joint": "obj_cylinder_joint", "geom": "obj_cylinder_geom", "site": "obj_cylinder_site", "spawn_pos": (0.010, 0.025, 0.110), "park": (0.50, 0.00, 0.045)},
+    "box": {"body": "obj_box", "joint": "obj_box_joint", "geom": "obj_box_geom", "site": "obj_box_site", "spawn_pos": (0.010, 0.025, 0.092), "park": (0.50, 0.15, 0.03)},
+    "flat": {"body": "obj_flat", "joint": "obj_flat_joint", "geom": "obj_flat_geom", "site": "obj_flat_site", "spawn_pos": (0.010, 0.025, 0.100), "park": (0.50, -0.15, 0.035)},
 }
 
 
