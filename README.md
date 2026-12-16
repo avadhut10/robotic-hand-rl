@@ -1,6 +1,6 @@
 # Robotic Hand RL Project (`rl_hand_project`)
 
-Organized workspace for training the 5-DOF anthropomorphic robotic hand in MuJoCo using Reinforcement Learning.
+Organized workspace for training the 6-DOF anthropomorphic robotic hand (2-DOF thumb + 4 × 1-DOF fingers) in MuJoCo using Reinforcement Learning.
 
 ## Folder Structure
 - `assets/meshes/` — Converted & scaled (meters) `.stl` meshes from `F:\Robotic_hand\matlab_hand_design\Fusion_files`

@@ -61,7 +61,11 @@ def plot_learning_curve(eval_npz: Path, out_png: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate RoboticHandEnv across grasp techniques")
     parser.add_argument("--model", type=Path, default=PROJECT_DIR / "models" / "best_model.zip")
-    parser.add_argument("--vecnorm", type=Path, default=PROJECT_DIR / "models" / "vec_normalize.pkl")
+    default_vn = PROJECT_DIR / "models" / "best_vec_normalize.pkl"
+    if not default_vn.exists():
+        default_vn = PROJECT_DIR / "models" / "vec_normalize.pkl"
+    parser.add_argument("--vecnorm", type=Path, default=default_vn)
+    parser.add_argument("--grasp-mode", choices=["all", *GRASP_TECHNIQUES], default="power")
     parser.add_argument("--episodes", type=int, default=5, help="Episodes per grasp technique")
     parser.add_argument("--no-gif", action="store_true")
     args = parser.parse_args()
@@ -74,7 +78,8 @@ def main() -> None:
     per_technique_metrics: dict[str, dict] = {}
     gif_frames: list[np.ndarray] = []
 
-    for mode in GRASP_TECHNIQUES:
+    modes = GRASP_TECHNIQUES if args.grasp_mode == "all" else (args.grasp_mode,)
+    for mode in modes:
         base_env = DummyVecEnv([lambda m=mode: RoboticHandEnv(render_mode=render_mode, object_type="sphere", grasp_mode=m)])
         if args.vecnorm.exists():
             env = VecNormalize.load(str(args.vecnorm), base_env)
