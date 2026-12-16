@@ -170,7 +170,7 @@ def main() -> None:
         },
         "gradient_steps": max(1, int(args.n_envs * args.utd)),
     }
-    (run_dir / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
+    (run_dir / "config.json").write_text(json.dumps(config, indent=2, default=str), encoding="utf-8")
 
     env_fns = [
         make_env(args.seed + i, args.env_version, args.grasp_mode, args.privileged_contacts)
