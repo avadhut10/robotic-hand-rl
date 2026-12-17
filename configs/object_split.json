@@ -1,0 +1,36 @@
+{
+  "description": "Disjoint TRAIN and HELD-OUT object distribution splits for Step 2",
+  "train": {
+    "families": ["sphere", "cylinder", "box", "flat", "ellipsoid"],
+    "sphere_radius_m": [0.018, 0.030],
+    "ellipsoid_aspect_max": 1.4,
+    "ellipsoid_axis_m": [0.016, 0.030],
+    "cylinder_radius_m": [0.014, 0.024],
+    "cylinder_half_h_m": [0.020, 0.040],
+    "box_half_m": [0.014, 0.026],
+    "flat_half_xy_m": [0.018, 0.028],
+    "flat_half_z_m": [0.005, 0.010],
+    "mass_kg": [0.025, 0.130],
+    "friction": [0.6, 1.5],
+    "break_force_normal_N": [6.0, 20.0],
+    "break_force_fragile_N": [2.5, 5.0],
+    "fragile_prob": 0.25
+  },
+  "held_out": {
+    "families": ["sphere", "cylinder", "box", "flat", "ellipsoid"],
+    "sphere_radius_m": [0.0305, 0.034],
+    "ellipsoid_aspect_min": 1.45,
+    "ellipsoid_aspect_max": 1.9,
+    "ellipsoid_axis_m": [0.015, 0.035],
+    "cylinder_radius_m": [0.0242, 0.026],
+    "cylinder_half_h_m": [0.0405, 0.045],
+    "box_half_m": [0.0265, 0.030],
+    "flat_half_xy_m": [0.0285, 0.032],
+    "flat_half_z_m": [0.004, 0.005],
+    "mass_kg": [0.131, 0.150],
+    "friction": [0.5, 0.59],
+    "break_force_normal_N": [4.0, 5.9],
+    "break_force_fragile_N": [2.0, 2.5],
+    "fragile_prob": 0.35
+  }
+}

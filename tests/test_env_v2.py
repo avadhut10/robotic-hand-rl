@@ -95,7 +95,7 @@ def test_t5_gravity_tilt_180_palm_frame() -> None:
     env = RoboticHandEnvV2(grasp_mode="power")
     obs, info = env.reset(seed=2, options={"tilt_deg": 180.0, "instant_tilt": True})
     # Gravity vector in palm frame should point opposite to 0-deg case
-    g_palm_180 = obs[-3:]
+    g_palm_180 = obs[16:19]
     env.reset(seed=2, options={"tilt_deg": 0.0})
     g_palm_0 = env._gravity_in_palm_frame()
     assert np.dot(g_palm_180, g_palm_0) < -0.9, "Gravity tilt not applied in palm frame!"
