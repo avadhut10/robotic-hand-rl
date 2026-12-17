@@ -1,6 +1,6 @@
 {
   "stage": "stageB_135deg",
-  "source_run": "20261217_122124_sac_s42",
+  "source_run": "<135_run_folder>",
   "grasp_mode": "power",
   "max_tilt_deg": 135.0,
   "episodes": 20,
