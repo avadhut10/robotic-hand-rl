@@ -1,0 +1,29 @@
+{
+  "algo": "sac",
+  "env_version": "v2",
+  "grasp_mode": "power",
+  "n_envs": 8,
+  "device": "cpu",
+  "seed": 42,
+  "total_steps": 500000,
+  "utd": 0.5,
+  "eval_freq": 25000,
+  "eval_episodes": 20,
+  "privileged_contacts": false,
+  "object_type": "sphere",
+  "max_tilt_deg": 135.0,
+  "pulse_max": 2.0,
+  "domain_rand": false,
+  "target_success": 0.8,
+  "patience": 3,
+  "resume": "C:\\RL_Projects\\robotic-hand-rl\\runs\\20261217_114823_sac_s42",
+  "git_hash": "1911884",
+  "versions": {
+    "mujoco": "4.1.0",
+    "gymnasium": "1.4.0",
+    "stable_baselines3": "2.9.2",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.6"
+  },
+  "gradient_steps": 4
+}
