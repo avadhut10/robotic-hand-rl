@@ -38,10 +38,11 @@ OBJECT_CONFIG = {
 
 MODE_OBJECT_COMPAT: dict[str, tuple[str, ...]] = {
     "power": ("sphere", "ellipsoid", "cylinder", "box"),
-    "tripod": ("sphere", "ellipsoid", "box", "flat"),
-    "pinch": ("sphere", "box", "flat"),
-    "lateral": ("flat", "box"),
+    "tripod": (),
+    "pinch": (),
+    "lateral": (),
 }
+ACTIVE_GRASP_MODES: tuple[str, ...] = tuple(m for m, fams in MODE_OBJECT_COMPAT.items() if fams)
 
 SPLIT_PATH = Path(__file__).resolve().parent.parent / "configs" / "object_split.json"
 
@@ -512,7 +513,7 @@ class RoboticHandEnvV2(gym.Env):
         opts = options or {}
         req_grasp = opts.get("grasp_mode", self.grasp_mode)
         self._active_grasp = (
-            GRASP_MODES[int(self.np_random.integers(0, len(GRASP_MODES)))]
+            ACTIVE_GRASP_MODES[int(self.np_random.integers(0, len(ACTIVE_GRASP_MODES)))]
             if req_grasp == "random"
             else req_grasp
         )
@@ -550,12 +551,6 @@ class RoboticHandEnvV2(gym.Env):
             self.model.actuator_gainprm[:, 0] = self._base_kp
             self.model.dof_damping[:16] = self._base_dof_damping
 
-        for name, cfg in OBJECT_CONFIG.items():
-            meta = self._obj_meta[name]
-            adr = meta["qpos_adr"]
-            self.data.qpos[adr : adr + 3] = cfg["park"]
-            self.data.qpos[adr + 3 : adr + 7] = [1.0, 0.0, 0.0, 0.0]
-
         ameta = self._obj_meta[self._active_obj]
         size, mass, fric, bf = self._sample_object_params(self._active_obj)
         self._break_force = float(opts.get("break_force", bf))
@@ -567,7 +562,14 @@ class RoboticHandEnvV2(gym.Env):
         self.model.body_inertia[ameta["body_id"]] = np.full(3, 0.4 * mass * (r_eff ** 2))
         mujoco.mj_setConst(self.model, self.data)
 
-        jitter = 0.015 if self.domain_rand else 0.004
+        # Park all objects AFTER mj_setConst (mj_setConst resets qpos to qpos0)
+        for name, cfg in OBJECT_CONFIG.items():
+            meta = self._obj_meta[name]
+            adr = meta["qpos_adr"]
+            self.data.qpos[adr : adr + 3] = cfg["park"]
+            self.data.qpos[adr + 3 : adr + 7] = [1.0, 0.0, 0.0, 0.0]
+
+        jitter = 0.008 if self.domain_rand else 0.004
         dx, dy = self.np_random.uniform(-jitter, jitter, size=2)
         sx, sy = -0.002 + float(dx), -0.008 + float(dy)
         yaw = float(self.np_random.uniform(-np.pi, np.pi))

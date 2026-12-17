@@ -1,0 +1,50 @@
+{
+  "rows": [
+    {
+      "family": "sphere",
+      "mode": "power",
+      "episodes": 30,
+      "success_rate": 0.5667,
+      "broken_rate": 0.1,
+      "drop_rate": 0.0333,
+      "mean_peak_force_N": 5.795,
+      "mean_hold_force_N": 6.324
+    },
+    {
+      "family": "ellipsoid",
+      "mode": "power",
+      "episodes": 30,
+      "success_rate": 0.4667,
+      "broken_rate": 0.1,
+      "drop_rate": 0.2,
+      "mean_peak_force_N": 5.813,
+      "mean_hold_force_N": 5.328
+    },
+    {
+      "family": "cylinder",
+      "mode": "power",
+      "episodes": 30,
+      "success_rate": 0.2,
+      "broken_rate": 0.1,
+      "drop_rate": 0.3667,
+      "mean_peak_force_N": 4.235,
+      "mean_hold_force_N": 1.39
+    },
+    {
+      "family": "box",
+      "mode": "power",
+      "episodes": 30,
+      "success_rate": 0.5333,
+      "broken_rate": 0.1333,
+      "drop_rate": 0.1333,
+      "mean_peak_force_N": 6.334,
+      "mean_hold_force_N": 6.826
+    }
+  ],
+  "by_family": {
+    "sphere": 0.5667,
+    "ellipsoid": 0.4667,
+    "cylinder": 0.2,
+    "box": 0.5333
+  }
+}

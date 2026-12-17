@@ -25,9 +25,10 @@ def test_a1_no_penetration_200_random_objects() -> None:
     for i in range(200):
         env.reset(seed=i)
         obj_gid = env._obj_meta[env._active_obj]["geom_id"]
+        other_objs = [m["geom_id"] for k, m in env._obj_meta.items() if k != env._active_obj]
         min_d = min(
-            float(mujoco.mj_geomDistance(env.model, env.data, h_gid, obj_gid, 0.2, None))
-            for h_gid in env._hand_geom_ids
+            float(mujoco.mj_geomDistance(env.model, env.data, gid, obj_gid, 0.2, None))
+            for gid in (env._hand_geom_ids + other_objs)
         )
         assert min_d > 0.0, f"Penetration {min_d:.5f}m on seed={i}, obj={env._active_obj}"
     env.close()

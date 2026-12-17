@@ -1,0 +1,132 @@
+[
+  {
+    "family": "sphere",
+    "mode": "power",
+    "best_cfg": {
+      "abd": 1.0,
+      "tflex": 0.9,
+      "f_close": 1.57
+    },
+    "success_0deg_20ep": 0.55
+  },
+  {
+    "family": "ellipsoid",
+    "mode": "power",
+    "best_cfg": {
+      "abd": 0.2,
+      "tflex": 0.9,
+      "f_close": 1.1
+    },
+    "success_0deg_20ep": 0.0
+  },
+  {
+    "family": "cylinder",
+    "mode": "power",
+    "best_cfg": {
+      "abd": 1.0,
+      "tflex": 0.9,
+      "f_close": 1.35
+    },
+    "success_0deg_20ep": 0.5
+  },
+  {
+    "family": "box",
+    "mode": "power",
+    "best_cfg": {
+      "abd": 0.2,
+      "tflex": 0.9,
+      "f_close": 1.1
+    },
+    "success_0deg_20ep": 0.2
+  },
+  {
+    "family": "sphere",
+    "mode": "tripod",
+    "best_cfg": {
+      "abd": 0.2,
+      "tflex": 0.9,
+      "f_close": 1.1
+    },
+    "success_0deg_20ep": 0.0
+  },
+  {
+    "family": "ellipsoid",
+    "mode": "tripod",
+    "best_cfg": {
+      "abd": 0.2,
+      "tflex": 0.9,
+      "f_close": 1.57
+    },
+    "success_0deg_20ep": 0.0
+  },
+  {
+    "family": "box",
+    "mode": "tripod",
+    "best_cfg": {
+      "abd": 0.2,
+      "tflex": 0.9,
+      "f_close": 1.1
+    },
+    "success_0deg_20ep": 0.05
+  },
+  {
+    "family": "flat",
+    "mode": "tripod",
+    "best_cfg": {
+      "abd": 0.2,
+      "tflex": 0.9,
+      "f_close": 1.57
+    },
+    "success_0deg_20ep": 0.15
+  },
+  {
+    "family": "sphere",
+    "mode": "pinch",
+    "best_cfg": {
+      "abd": 0.2,
+      "tflex": 0.9,
+      "f_close": 1.1
+    },
+    "success_0deg_20ep": 0.0
+  },
+  {
+    "family": "box",
+    "mode": "pinch",
+    "best_cfg": {
+      "abd": 0.2,
+      "tflex": 0.9,
+      "f_close": 1.1
+    },
+    "success_0deg_20ep": 0.05
+  },
+  {
+    "family": "flat",
+    "mode": "pinch",
+    "best_cfg": {
+      "abd": 0.2,
+      "tflex": 0.9,
+      "f_close": 1.1
+    },
+    "success_0deg_20ep": 0.0
+  },
+  {
+    "family": "flat",
+    "mode": "lateral",
+    "best_cfg": {
+      "abd": 0.2,
+      "tflex": 0.9,
+      "f_close": 1.57
+    },
+    "success_0deg_20ep": 0.05
+  },
+  {
+    "family": "box",
+    "mode": "lateral",
+    "best_cfg": {
+      "abd": 0.2,
+      "tflex": 0.9,
+      "f_close": 1.1
+    },
+    "success_0deg_20ep": 0.05
+  }
+]
