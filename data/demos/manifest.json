@@ -1,0 +1,36 @@
+{
+  "target_success": 1000,
+  "attempted": 2115,
+  "succeeded": 1000,
+  "success_rate": 0.4728,
+  "elapsed_s": 170.81,
+  "noise_std": 0.05,
+  "max_tilt_deg": 135.0,
+  "pulse_max": 2.0,
+  "workers": [
+    {
+      "worker": 0,
+      "attempted": 536,
+      "succeeded": 250,
+      "shard": "F:\\reinforcemnet learing\\rl_hand_project\\data\\demos\\shard_00.npz"
+    },
+    {
+      "worker": 1,
+      "attempted": 524,
+      "succeeded": 250,
+      "shard": "F:\\reinforcemnet learing\\rl_hand_project\\data\\demos\\shard_01.npz"
+    },
+    {
+      "worker": 2,
+      "attempted": 516,
+      "succeeded": 250,
+      "shard": "F:\\reinforcemnet learing\\rl_hand_project\\data\\demos\\shard_02.npz"
+    },
+    {
+      "worker": 3,
+      "attempted": 539,
+      "succeeded": 250,
+      "shard": "F:\\reinforcemnet learing\\rl_hand_project\\data\\demos\\shard_03.npz"
+    }
+  ]
+}
