@@ -1,0 +1,13 @@
+{
+  "stage": "stageB_135deg",
+  "source_run": "20261217_122124_sac_s42",
+  "grasp_mode": "power",
+  "max_tilt_deg": 135.0,
+  "episodes": 20,
+  "success_rate": 0.75,
+  "mean_return": 164.32,
+  "mean_max_hold": 88.25,
+  "drop_rate": 0.1,
+  "mean_n_digits": 2.55,
+  "mean_normal_force_N": 11.694
+}
