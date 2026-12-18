@@ -1,79 +1,138 @@
 {
-  "git_hash": "9eaf8e6",
   "runs": [
     {
       "method": "D0_sac_scratch",
       "seed": 42,
       "curve": [
         {
-          "step": 2500,
-          "wall_s": 82.2,
+          "step": 25000,
+          "wall_s": 620.4,
           "success_rate": 0.0,
-          "broken_rate": 0.0,
-          "drop_rate": 1.0,
-          "mean_hold_force_N": 0.256,
-          "mean_peak_force_N": 1.488,
-          "mean_force_margin_N": 2.336
-        },
-        {
-          "step": 5000,
-          "wall_s": 182.1,
-          "success_rate": 0.1333,
           "broken_rate": 0.4,
           "drop_rate": 0.6,
-          "mean_hold_force_N": 3.723,
-          "mean_peak_force_N": 3.73,
-          "mean_force_margin_N": 0.093
+          "mean_hold_force_N": 1.42,
+          "mean_peak_force_N": 4.93,
+          "mean_force_margin_N": -1.106
+        },
+        {
+          "step": 50000,
+          "wall_s": 1236.2,
+          "success_rate": 0.0,
+          "broken_rate": 0.6667,
+          "drop_rate": 0.3333,
+          "mean_hold_force_N": 1.929,
+          "mean_peak_force_N": 4.979,
+          "mean_force_margin_N": -1.156
+        },
+        {
+          "step": 75000,
+          "wall_s": 1829.1,
+          "success_rate": 0.2667,
+          "broken_rate": 0.6,
+          "drop_rate": 0.4,
+          "mean_hold_force_N": 4.942,
+          "mean_peak_force_N": 5.08,
+          "mean_force_margin_N": -1.257
+        },
+        {
+          "step": 100000,
+          "wall_s": 2424.5,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 4.959,
+          "mean_peak_force_N": 5.694,
+          "mean_force_margin_N": -1.871
+        },
+        {
+          "step": 125000,
+          "wall_s": 3016.3,
+          "success_rate": 0.2,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 7.025,
+          "mean_peak_force_N": 5.442,
+          "mean_force_margin_N": -1.619
+        },
+        {
+          "step": 150000,
+          "wall_s": 3609.3,
+          "success_rate": 0.2667,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 4.622,
+          "mean_peak_force_N": 5.672,
+          "mean_force_margin_N": -1.848
+        },
+        {
+          "step": 175000,
+          "wall_s": 4202.5,
+          "success_rate": 0.1333,
+          "broken_rate": 0.4667,
+          "drop_rate": 0.4667,
+          "mean_hold_force_N": 3.644,
+          "mean_peak_force_N": 4.522,
+          "mean_force_margin_N": -0.698
+        },
+        {
+          "step": 200000,
+          "wall_s": 4797.0,
+          "success_rate": 0.0667,
+          "broken_rate": 0.6667,
+          "drop_rate": 0.3333,
+          "mean_hold_force_N": 3.555,
+          "mean_peak_force_N": 4.984,
+          "mean_force_margin_N": -1.161
         }
       ],
       "final_held_out": {
-        "success_rate": 0.16,
-        "broken_rate": 0.48,
-        "drop_rate": 0.48,
-        "mean_hold_force_N": 4.099,
-        "mean_peak_force_N": 4.448,
-        "mean_force_margin_N": -0.789
+        "success_rate": 0.04,
+        "broken_rate": 0.64,
+        "drop_rate": 0.36,
+        "mean_hold_force_N": 2.133,
+        "mean_peak_force_N": 5.038,
+        "mean_force_margin_N": -1.38
       },
       "tilt_sweep": {
         "0": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.0667,
-          "mean_hold_force_N": 5.611,
-          "mean_peak_force_N": 5.352,
-          "mean_force_margin_N": -1.529
+          "success_rate": 0.0667,
+          "broken_rate": 0.9333,
+          "drop_rate": 0.0,
+          "mean_hold_force_N": 5.023,
+          "mean_peak_force_N": 6.024,
+          "mean_force_margin_N": -2.201
         },
         "45": {
-          "success_rate": 0.2667,
-          "broken_rate": 0.5333,
-          "drop_rate": 0.3333,
-          "mean_hold_force_N": 4.136,
-          "mean_peak_force_N": 5.061,
-          "mean_force_margin_N": -1.237
+          "success_rate": 0.1333,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 5.191,
+          "mean_peak_force_N": 5.349,
+          "mean_force_margin_N": -1.525
         },
         "90": {
-          "success_rate": 0.2,
-          "broken_rate": 0.4667,
-          "drop_rate": 0.4667,
-          "mean_hold_force_N": 3.456,
-          "mean_peak_force_N": 3.782,
-          "mean_force_margin_N": 0.042
+          "success_rate": 0.0667,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 3.754,
+          "mean_peak_force_N": 5.557,
+          "mean_force_margin_N": -1.734
         },
         "135": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.4,
-          "drop_rate": 0.6,
-          "mean_hold_force_N": 3.723,
-          "mean_peak_force_N": 3.73,
-          "mean_force_margin_N": 0.093
+          "success_rate": 0.0667,
+          "broken_rate": 0.6667,
+          "drop_rate": 0.3333,
+          "mean_hold_force_N": 3.555,
+          "mean_peak_force_N": 4.984,
+          "mean_force_margin_N": -1.161
         },
         "180": {
           "success_rate": 0.0,
-          "broken_rate": 0.4667,
-          "drop_rate": 0.5333,
-          "mean_hold_force_N": 2.237,
-          "mean_peak_force_N": 3.801,
-          "mean_force_margin_N": 0.023
+          "broken_rate": 0.5333,
+          "drop_rate": 0.4667,
+          "mean_hold_force_N": 1.55,
+          "mean_peak_force_N": 5.037,
+          "mean_force_margin_N": -1.214
         }
       }
     },
@@ -82,74 +141,134 @@
       "seed": 43,
       "curve": [
         {
-          "step": 2500,
-          "wall_s": 82.1,
-          "success_rate": 0.0,
-          "broken_rate": 0.1333,
-          "drop_rate": 0.8667,
-          "mean_hold_force_N": 0.974,
-          "mean_peak_force_N": 2.991,
-          "mean_force_margin_N": 0.833
+          "step": 25000,
+          "wall_s": 622.9,
+          "success_rate": 0.1333,
+          "broken_rate": 0.6667,
+          "drop_rate": 0.3333,
+          "mean_hold_force_N": 2.234,
+          "mean_peak_force_N": 4.247,
+          "mean_force_margin_N": -0.423
         },
         {
-          "step": 5000,
-          "wall_s": 181.9,
+          "step": 50000,
+          "wall_s": 1240.3,
+          "success_rate": 0.0,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 1.187,
+          "mean_peak_force_N": 6.407,
+          "mean_force_margin_N": -2.583
+        },
+        {
+          "step": 75000,
+          "wall_s": 1833.4,
+          "success_rate": 0.1333,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 2.58,
+          "mean_peak_force_N": 5.629,
+          "mean_force_margin_N": -1.805
+        },
+        {
+          "step": 100000,
+          "wall_s": 2429.2,
+          "success_rate": 0.0,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 2.481,
+          "mean_peak_force_N": 7.049,
+          "mean_force_margin_N": -3.226
+        },
+        {
+          "step": 125000,
+          "wall_s": 3022.3,
           "success_rate": 0.0667,
-          "broken_rate": 0.4667,
-          "drop_rate": 0.5333,
-          "mean_hold_force_N": 2.762,
-          "mean_peak_force_N": 4.859,
-          "mean_force_margin_N": -1.036
+          "broken_rate": 0.6,
+          "drop_rate": 0.4,
+          "mean_hold_force_N": 4.266,
+          "mean_peak_force_N": 4.768,
+          "mean_force_margin_N": -0.944
+        },
+        {
+          "step": 150000,
+          "wall_s": 3617.2,
+          "success_rate": 0.0667,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 4.104,
+          "mean_peak_force_N": 5.47,
+          "mean_force_margin_N": -1.647
+        },
+        {
+          "step": 175000,
+          "wall_s": 4211.5,
+          "success_rate": 0.0,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 2.961,
+          "mean_peak_force_N": 5.345,
+          "mean_force_margin_N": -1.521
+        },
+        {
+          "step": 200000,
+          "wall_s": 4806.2,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 6.76,
+          "mean_peak_force_N": 6.683,
+          "mean_force_margin_N": -2.859
         }
       ],
       "final_held_out": {
         "success_rate": 0.08,
-        "broken_rate": 0.48,
-        "drop_rate": 0.52,
-        "mean_hold_force_N": 2.491,
-        "mean_peak_force_N": 4.533,
-        "mean_force_margin_N": -0.874
+        "broken_rate": 0.72,
+        "drop_rate": 0.2,
+        "mean_hold_force_N": 5.354,
+        "mean_peak_force_N": 6.382,
+        "mean_force_margin_N": -2.723
       },
       "tilt_sweep": {
         "0": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.8667,
+          "success_rate": 0.2,
+          "broken_rate": 0.8,
           "drop_rate": 0.0667,
-          "mean_hold_force_N": 3.751,
-          "mean_peak_force_N": 5.617,
-          "mean_force_margin_N": -1.794
+          "mean_hold_force_N": 5.631,
+          "mean_peak_force_N": 6.939,
+          "mean_force_margin_N": -3.116
         },
         "45": {
-          "success_rate": 0.0,
+          "success_rate": 0.1333,
           "broken_rate": 0.8,
           "drop_rate": 0.2,
-          "mean_hold_force_N": 4.02,
-          "mean_peak_force_N": 5.756,
-          "mean_force_margin_N": -1.932
+          "mean_hold_force_N": 5.747,
+          "mean_peak_force_N": 6.853,
+          "mean_force_margin_N": -3.029
         },
         "90": {
-          "success_rate": 0.0,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 4.037,
-          "mean_peak_force_N": 5.266,
-          "mean_force_margin_N": -1.442
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 6.395,
+          "mean_peak_force_N": 6.822,
+          "mean_force_margin_N": -2.998
         },
         "135": {
           "success_rate": 0.0667,
-          "broken_rate": 0.4667,
-          "drop_rate": 0.5333,
-          "mean_hold_force_N": 2.762,
-          "mean_peak_force_N": 4.859,
-          "mean_force_margin_N": -1.036
+          "broken_rate": 0.8,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 6.76,
+          "mean_peak_force_N": 6.683,
+          "mean_force_margin_N": -2.859
         },
         "180": {
-          "success_rate": 0.0,
-          "broken_rate": 0.4,
-          "drop_rate": 0.6,
-          "mean_hold_force_N": 2.715,
-          "mean_peak_force_N": 5.511,
-          "mean_force_margin_N": -1.688
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 6.676,
+          "mean_peak_force_N": 6.544,
+          "mean_force_margin_N": -2.72
         }
       }
     },
@@ -158,150 +277,270 @@
       "seed": 44,
       "curve": [
         {
-          "step": 2500,
-          "wall_s": 82.2,
+          "step": 25000,
+          "wall_s": 618.9,
           "success_rate": 0.0,
-          "broken_rate": 0.1333,
-          "drop_rate": 0.8667,
-          "mean_hold_force_N": 0.332,
-          "mean_peak_force_N": 2.903,
-          "mean_force_margin_N": 0.92
-        },
-        {
-          "step": 5000,
-          "wall_s": 181.7,
-          "success_rate": 0.0,
-          "broken_rate": 0.2,
-          "drop_rate": 0.8,
-          "mean_hold_force_N": 0.369,
-          "mean_peak_force_N": 2.373,
-          "mean_force_margin_N": 1.451
-        }
-      ],
-      "final_held_out": {
-        "success_rate": 0.0,
-        "broken_rate": 0.16,
-        "drop_rate": 0.8,
-        "mean_hold_force_N": 0.222,
-        "mean_peak_force_N": 2.589,
-        "mean_force_margin_N": 1.07
-      },
-      "tilt_sweep": {
-        "0": {
-          "success_rate": 0.2667,
           "broken_rate": 0.5333,
-          "drop_rate": 0.0667,
-          "mean_hold_force_N": 6.068,
-          "mean_peak_force_N": 4.539,
-          "mean_force_margin_N": -0.715
-        },
-        "45": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.4667,
           "drop_rate": 0.4667,
-          "mean_hold_force_N": 3.433,
-          "mean_peak_force_N": 3.731,
-          "mean_force_margin_N": 0.093
+          "mean_hold_force_N": 0.871,
+          "mean_peak_force_N": 5.054,
+          "mean_force_margin_N": -1.23
         },
-        "90": {
-          "success_rate": 0.0,
-          "broken_rate": 0.2,
-          "drop_rate": 0.7333,
-          "mean_hold_force_N": 0.36,
-          "mean_peak_force_N": 2.84,
-          "mean_force_margin_N": 0.984
-        },
-        "135": {
-          "success_rate": 0.0,
-          "broken_rate": 0.2,
-          "drop_rate": 0.8,
-          "mean_hold_force_N": 0.369,
-          "mean_peak_force_N": 2.373,
-          "mean_force_margin_N": 1.451
-        },
-        "180": {
-          "success_rate": 0.0,
-          "broken_rate": 0.0,
-          "drop_rate": 1.0,
-          "mean_hold_force_N": 0.0,
-          "mean_peak_force_N": 2.109,
-          "mean_force_margin_N": 1.715
-        }
-      }
-    },
-    {
-      "method": "D0_sac_scratch",
-      "seed": 45,
-      "curve": [
         {
-          "step": 2500,
-          "wall_s": 82.7,
-          "success_rate": 0.0667,
-          "broken_rate": 0.3333,
+          "step": 50000,
+          "wall_s": 1232.3,
+          "success_rate": 0.0,
+          "broken_rate": 0.4,
           "drop_rate": 0.6,
-          "mean_hold_force_N": 1.33,
-          "mean_peak_force_N": 4.215,
-          "mean_force_margin_N": -0.391
+          "mean_hold_force_N": 0.332,
+          "mean_peak_force_N": 4.05,
+          "mean_force_margin_N": -0.226
         },
         {
-          "step": 5000,
-          "wall_s": 181.8,
+          "step": 75000,
+          "wall_s": 1824.3,
           "success_rate": 0.0,
           "broken_rate": 0.6,
           "drop_rate": 0.4,
-          "mean_hold_force_N": 2.517,
-          "mean_peak_force_N": 5.71,
-          "mean_force_margin_N": -1.887
+          "mean_hold_force_N": 0.0,
+          "mean_peak_force_N": 4.428,
+          "mean_force_margin_N": -0.604
+        },
+        {
+          "step": 100000,
+          "wall_s": 2419.5,
+          "success_rate": 0.1333,
+          "broken_rate": 0.5333,
+          "drop_rate": 0.4667,
+          "mean_hold_force_N": 1.58,
+          "mean_peak_force_N": 5.154,
+          "mean_force_margin_N": -1.33
+        },
+        {
+          "step": 125000,
+          "wall_s": 3011.8,
+          "success_rate": 0.2,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 3.484,
+          "mean_peak_force_N": 4.935,
+          "mean_force_margin_N": -1.111
+        },
+        {
+          "step": 150000,
+          "wall_s": 3605.7,
+          "success_rate": 0.2667,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 2.771,
+          "mean_peak_force_N": 5.396,
+          "mean_force_margin_N": -1.573
+        },
+        {
+          "step": 175000,
+          "wall_s": 4199.8,
+          "success_rate": 0.2,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 2.953,
+          "mean_peak_force_N": 6.257,
+          "mean_force_margin_N": -2.433
+        },
+        {
+          "step": 200000,
+          "wall_s": 4793.7,
+          "success_rate": 0.2,
+          "broken_rate": 0.5333,
+          "drop_rate": 0.4667,
+          "mean_hold_force_N": 2.474,
+          "mean_peak_force_N": 5.322,
+          "mean_force_margin_N": -1.498
         }
       ],
       "final_held_out": {
-        "success_rate": 0.0,
+        "success_rate": 0.16,
         "broken_rate": 0.56,
         "drop_rate": 0.44,
-        "mean_hold_force_N": 1.51,
-        "mean_peak_force_N": 5.255,
-        "mean_force_margin_N": -1.596
+        "mean_hold_force_N": 3.144,
+        "mean_peak_force_N": 5.059,
+        "mean_force_margin_N": -1.4
       },
       "tilt_sweep": {
         "0": {
-          "success_rate": 0.0,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 2.517,
-          "mean_peak_force_N": 5.39,
-          "mean_force_margin_N": -1.566
+          "success_rate": 0.2,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.0,
+          "mean_hold_force_N": 5.227,
+          "mean_peak_force_N": 6.184,
+          "mean_force_margin_N": -2.36
         },
         "45": {
-          "success_rate": 0.0,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 1.74,
-          "mean_peak_force_N": 5.531,
-          "mean_force_margin_N": -1.707
+          "success_rate": 0.2667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 3.397,
+          "mean_peak_force_N": 5.928,
+          "mean_force_margin_N": -2.105
         },
         "90": {
-          "success_rate": 0.0,
-          "broken_rate": 0.6,
+          "success_rate": 0.3333,
+          "broken_rate": 0.5333,
           "drop_rate": 0.4,
-          "mean_hold_force_N": 1.949,
-          "mean_peak_force_N": 5.919,
-          "mean_force_margin_N": -2.096
+          "mean_hold_force_N": 3.176,
+          "mean_peak_force_N": 5.694,
+          "mean_force_margin_N": -1.87
         },
         "135": {
-          "success_rate": 0.0,
+          "success_rate": 0.2,
+          "broken_rate": 0.5333,
+          "drop_rate": 0.4667,
+          "mean_hold_force_N": 2.474,
+          "mean_peak_force_N": 5.322,
+          "mean_force_margin_N": -1.498
+        },
+        "180": {
+          "success_rate": 0.1333,
           "broken_rate": 0.6,
           "drop_rate": 0.4,
-          "mean_hold_force_N": 2.517,
-          "mean_peak_force_N": 5.71,
-          "mean_force_margin_N": -1.887
+          "mean_hold_force_N": 2.304,
+          "mean_peak_force_N": 5.874,
+          "mean_force_margin_N": -2.05
+        }
+      }
+    },
+    {
+      "method": "D0_sac_scratch",
+      "seed": 45,
+      "curve": [
+        {
+          "step": 25000,
+          "wall_s": 622.1,
+          "success_rate": 0.1333,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 4.839,
+          "mean_peak_force_N": 5.915,
+          "mean_force_margin_N": -2.091
+        },
+        {
+          "step": 50000,
+          "wall_s": 1233.5,
+          "success_rate": 0.2,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 3.396,
+          "mean_peak_force_N": 4.722,
+          "mean_force_margin_N": -0.898
+        },
+        {
+          "step": 75000,
+          "wall_s": 1826.4,
+          "success_rate": 0.2,
+          "broken_rate": 0.9333,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 3.189,
+          "mean_peak_force_N": 5.17,
+          "mean_force_margin_N": -1.346
+        },
+        {
+          "step": 100000,
+          "wall_s": 2421.8,
+          "success_rate": 0.1333,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 3.152,
+          "mean_peak_force_N": 5.325,
+          "mean_force_margin_N": -1.501
+        },
+        {
+          "step": 125000,
+          "wall_s": 3014.0,
+          "success_rate": 0.1333,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 3.559,
+          "mean_peak_force_N": 5.345,
+          "mean_force_margin_N": -1.521
+        },
+        {
+          "step": 150000,
+          "wall_s": 3607.8,
+          "success_rate": 0.1333,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 4.096,
+          "mean_peak_force_N": 5.868,
+          "mean_force_margin_N": -2.044
+        },
+        {
+          "step": 175000,
+          "wall_s": 4200.1,
+          "success_rate": 0.0,
+          "broken_rate": 0.4,
+          "drop_rate": 0.6,
+          "mean_hold_force_N": 0.733,
+          "mean_peak_force_N": 4.538,
+          "mean_force_margin_N": -0.714
+        },
+        {
+          "step": 200000,
+          "wall_s": 4794.2,
+          "success_rate": 0.1333,
+          "broken_rate": 0.5333,
+          "drop_rate": 0.4,
+          "mean_hold_force_N": 2.385,
+          "mean_peak_force_N": 3.985,
+          "mean_force_margin_N": -0.161
+        }
+      ],
+      "final_held_out": {
+        "success_rate": 0.08,
+        "broken_rate": 0.6,
+        "drop_rate": 0.36,
+        "mean_hold_force_N": 1.88,
+        "mean_peak_force_N": 4.388,
+        "mean_force_margin_N": -0.729
+      },
+      "tilt_sweep": {
+        "0": {
+          "success_rate": 0.3333,
+          "broken_rate": 0.6667,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 5.405,
+          "mean_peak_force_N": 4.279,
+          "mean_force_margin_N": -0.455
+        },
+        "45": {
+          "success_rate": 0.2667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 4.661,
+          "mean_peak_force_N": 4.695,
+          "mean_force_margin_N": -0.872
+        },
+        "90": {
+          "success_rate": 0.2,
+          "broken_rate": 0.6,
+          "drop_rate": 0.3333,
+          "mean_hold_force_N": 3.484,
+          "mean_peak_force_N": 3.93,
+          "mean_force_margin_N": -0.106
+        },
+        "135": {
+          "success_rate": 0.1333,
+          "broken_rate": 0.5333,
+          "drop_rate": 0.4,
+          "mean_hold_force_N": 2.385,
+          "mean_peak_force_N": 3.985,
+          "mean_force_margin_N": -0.161
         },
         "180": {
           "success_rate": 0.0,
           "broken_rate": 0.6,
           "drop_rate": 0.4,
-          "mean_hold_force_N": 2.757,
-          "mean_peak_force_N": 5.652,
-          "mean_force_margin_N": -1.828
+          "mean_hold_force_N": 2.74,
+          "mean_peak_force_N": 4.711,
+          "mean_force_margin_N": -0.887
         }
       }
     },
@@ -310,226 +549,406 @@
       "seed": 46,
       "curve": [
         {
-          "step": 2500,
-          "wall_s": 80.9,
-          "success_rate": 0.0,
-          "broken_rate": 0.2,
-          "drop_rate": 0.8,
-          "mean_hold_force_N": 0.424,
-          "mean_peak_force_N": 1.781,
-          "mean_force_margin_N": 2.042
+          "step": 25000,
+          "wall_s": 622.7,
+          "success_rate": 0.0667,
+          "broken_rate": 0.6667,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 6.986,
+          "mean_peak_force_N": 6.153,
+          "mean_force_margin_N": -2.329
         },
         {
-          "step": 5000,
-          "wall_s": 179.5,
+          "step": 50000,
+          "wall_s": 1236.2,
           "success_rate": 0.0,
-          "broken_rate": 0.3333,
-          "drop_rate": 0.6667,
-          "mean_hold_force_N": 1.082,
-          "mean_peak_force_N": 4.076,
-          "mean_force_margin_N": -0.252
+          "broken_rate": 0.5333,
+          "drop_rate": 0.4667,
+          "mean_hold_force_N": 2.96,
+          "mean_peak_force_N": 4.844,
+          "mean_force_margin_N": -1.02
+        },
+        {
+          "step": 75000,
+          "wall_s": 1830.4,
+          "success_rate": 0.1333,
+          "broken_rate": 0.5333,
+          "drop_rate": 0.4667,
+          "mean_hold_force_N": 5.192,
+          "mean_peak_force_N": 5.766,
+          "mean_force_margin_N": -1.942
+        },
+        {
+          "step": 100000,
+          "wall_s": 2427.9,
+          "success_rate": 0.1333,
+          "broken_rate": 0.6,
+          "drop_rate": 0.3333,
+          "mean_hold_force_N": 2.111,
+          "mean_peak_force_N": 5.414,
+          "mean_force_margin_N": -1.59
+        },
+        {
+          "step": 125000,
+          "wall_s": 3021.3,
+          "success_rate": 0.2,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 5.937,
+          "mean_peak_force_N": 6.447,
+          "mean_force_margin_N": -2.623
+        },
+        {
+          "step": 150000,
+          "wall_s": 3617.2,
+          "success_rate": 0.0667,
+          "broken_rate": 0.6,
+          "drop_rate": 0.3333,
+          "mean_hold_force_N": 3.826,
+          "mean_peak_force_N": 5.375,
+          "mean_force_margin_N": -1.551
+        },
+        {
+          "step": 175000,
+          "wall_s": 4211.5,
+          "success_rate": 0.0667,
+          "broken_rate": 0.2667,
+          "drop_rate": 0.7333,
+          "mean_hold_force_N": 0.214,
+          "mean_peak_force_N": 2.714,
+          "mean_force_margin_N": 1.11
+        },
+        {
+          "step": 200000,
+          "wall_s": 4806.0,
+          "success_rate": 0.1333,
+          "broken_rate": 0.4667,
+          "drop_rate": 0.4667,
+          "mean_hold_force_N": 3.827,
+          "mean_peak_force_N": 4.88,
+          "mean_force_margin_N": -1.057
+        }
+      ],
+      "final_held_out": {
+        "success_rate": 0.08,
+        "broken_rate": 0.48,
+        "drop_rate": 0.48,
+        "mean_hold_force_N": 4.334,
+        "mean_peak_force_N": 4.954,
+        "mean_force_margin_N": -1.295
+      },
+      "tilt_sweep": {
+        "0": {
+          "success_rate": 0.0667,
+          "broken_rate": 0.8,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 4.166,
+          "mean_peak_force_N": 5.486,
+          "mean_force_margin_N": -1.662
+        },
+        "45": {
+          "success_rate": 0.1333,
+          "broken_rate": 0.8,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 3.382,
+          "mean_peak_force_N": 5.305,
+          "mean_force_margin_N": -1.481
+        },
+        "90": {
+          "success_rate": 0.1333,
+          "broken_rate": 0.5333,
+          "drop_rate": 0.4,
+          "mean_hold_force_N": 3.978,
+          "mean_peak_force_N": 5.555,
+          "mean_force_margin_N": -1.731
+        },
+        "135": {
+          "success_rate": 0.1333,
+          "broken_rate": 0.4667,
+          "drop_rate": 0.4667,
+          "mean_hold_force_N": 3.827,
+          "mean_peak_force_N": 4.88,
+          "mean_force_margin_N": -1.057
+        },
+        "180": {
+          "success_rate": 0.0,
+          "broken_rate": 0.5333,
+          "drop_rate": 0.4667,
+          "mean_hold_force_N": 3.565,
+          "mean_peak_force_N": 4.681,
+          "mean_force_margin_N": -0.857
+        }
+      }
+    },
+    {
+      "method": "D2_bc_init_sac",
+      "seed": 42,
+      "curve": [
+        {
+          "step": 25000,
+          "wall_s": 571.8,
+          "success_rate": 0.1333,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 2.203,
+          "mean_peak_force_N": 5.843,
+          "mean_force_margin_N": -2.019
+        },
+        {
+          "step": 50000,
+          "wall_s": 1203.4,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.293,
+          "mean_peak_force_N": 6.082,
+          "mean_force_margin_N": -2.258
+        },
+        {
+          "step": 75000,
+          "wall_s": 1799.3,
+          "success_rate": 0.2667,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 5.641,
+          "mean_peak_force_N": 5.995,
+          "mean_force_margin_N": -2.171
+        },
+        {
+          "step": 100000,
+          "wall_s": 2399.4,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.563,
+          "mean_peak_force_N": 6.993,
+          "mean_force_margin_N": -3.169
+        },
+        {
+          "step": 125000,
+          "wall_s": 2995.5,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 3.914,
+          "mean_peak_force_N": 6.009,
+          "mean_force_margin_N": -2.185
+        },
+        {
+          "step": 150000,
+          "wall_s": 3593.3,
+          "success_rate": 0.1333,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 5.47,
+          "mean_peak_force_N": 7.034,
+          "mean_force_margin_N": -3.21
+        },
+        {
+          "step": 175000,
+          "wall_s": 4190.1,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 5.851,
+          "mean_peak_force_N": 5.044,
+          "mean_force_margin_N": -1.221
+        },
+        {
+          "step": 200000,
+          "wall_s": 4786.8,
+          "success_rate": 0.0,
+          "broken_rate": 0.9333,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 5.277,
+          "mean_peak_force_N": 6.908,
+          "mean_force_margin_N": -3.084
+        }
+      ],
+      "final_held_out": {
+        "success_rate": 0.04,
+        "broken_rate": 0.88,
+        "drop_rate": 0.12,
+        "mean_hold_force_N": 4.465,
+        "mean_peak_force_N": 6.57,
+        "mean_force_margin_N": -2.912
+      },
+      "tilt_sweep": {
+        "0": {
+          "success_rate": 0.0,
+          "broken_rate": 0.9333,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 5.533,
+          "mean_peak_force_N": 7.01,
+          "mean_force_margin_N": -3.186
+        },
+        "45": {
+          "success_rate": 0.0,
+          "broken_rate": 0.9333,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 6.753,
+          "mean_peak_force_N": 6.952,
+          "mean_force_margin_N": -3.128
+        },
+        "90": {
+          "success_rate": 0.0,
+          "broken_rate": 0.9333,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 6.507,
+          "mean_peak_force_N": 7.101,
+          "mean_force_margin_N": -3.278
+        },
+        "135": {
+          "success_rate": 0.0,
+          "broken_rate": 0.9333,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 5.277,
+          "mean_peak_force_N": 6.908,
+          "mean_force_margin_N": -3.084
+        },
+        "180": {
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 5.14,
+          "mean_peak_force_N": 7.534,
+          "mean_force_margin_N": -3.71
+        }
+      }
+    },
+    {
+      "method": "D2_bc_init_sac",
+      "seed": 43,
+      "curve": [
+        {
+          "step": 25000,
+          "wall_s": 571.4,
+          "success_rate": 0.0,
+          "broken_rate": 0.9333,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 2.809,
+          "mean_peak_force_N": 8.175,
+          "mean_force_margin_N": -4.352
+        },
+        {
+          "step": 50000,
+          "wall_s": 1198.5,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 2.777,
+          "mean_peak_force_N": 5.889,
+          "mean_force_margin_N": -2.065
+        },
+        {
+          "step": 75000,
+          "wall_s": 1793.1,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 3.277,
+          "mean_peak_force_N": 6.245,
+          "mean_force_margin_N": -2.421
+        },
+        {
+          "step": 100000,
+          "wall_s": 2391.6,
+          "success_rate": 0.1333,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 7.005,
+          "mean_peak_force_N": 5.845,
+          "mean_force_margin_N": -2.021
+        },
+        {
+          "step": 125000,
+          "wall_s": 2987.3,
+          "success_rate": 0.0667,
+          "broken_rate": 0.9333,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 4.613,
+          "mean_peak_force_N": 8.032,
+          "mean_force_margin_N": -4.209
+        },
+        {
+          "step": 150000,
+          "wall_s": 3583.4,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 8.107,
+          "mean_peak_force_N": 7.152,
+          "mean_force_margin_N": -3.328
+        },
+        {
+          "step": 175000,
+          "wall_s": 4181.4,
+          "success_rate": 0.2,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 4.52,
+          "mean_peak_force_N": 6.064,
+          "mean_force_margin_N": -2.24
+        },
+        {
+          "step": 200000,
+          "wall_s": 4776.2,
+          "success_rate": 0.0,
+          "broken_rate": 0.6667,
+          "drop_rate": 0.3333,
+          "mean_hold_force_N": 4.771,
+          "mean_peak_force_N": 6.276,
+          "mean_force_margin_N": -2.452
         }
       ],
       "final_held_out": {
         "success_rate": 0.0,
-        "broken_rate": 0.36,
-        "drop_rate": 0.64,
-        "mean_hold_force_N": 0.649,
-        "mean_peak_force_N": 4.368,
-        "mean_force_margin_N": -0.709
+        "broken_rate": 0.68,
+        "drop_rate": 0.32,
+        "mean_hold_force_N": 3.102,
+        "mean_peak_force_N": 6.345,
+        "mean_force_margin_N": -2.686
       },
       "tilt_sweep": {
         "0": {
+          "success_rate": 0.1333,
+          "broken_rate": 0.9333,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 7.391,
+          "mean_peak_force_N": 6.829,
+          "mean_force_margin_N": -3.005
+        },
+        "45": {
+          "success_rate": 0.2,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 7.261,
+          "mean_peak_force_N": 6.406,
+          "mean_force_margin_N": -2.582
+        },
+        "90": {
           "success_rate": 0.0,
-          "broken_rate": 0.4667,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 7.162,
+          "mean_peak_force_N": 6.789,
+          "mean_force_margin_N": -2.965
+        },
+        "135": {
+          "success_rate": 0.0,
+          "broken_rate": 0.6667,
           "drop_rate": 0.3333,
-          "mean_hold_force_N": 2.039,
-          "mean_peak_force_N": 5.081,
-          "mean_force_margin_N": -1.258
-        },
-        "45": {
-          "success_rate": 0.0,
-          "broken_rate": 0.4,
-          "drop_rate": 0.4667,
-          "mean_hold_force_N": 1.924,
-          "mean_peak_force_N": 4.109,
-          "mean_force_margin_N": -0.285
-        },
-        "90": {
-          "success_rate": 0.0,
-          "broken_rate": 0.3333,
-          "drop_rate": 0.6,
-          "mean_hold_force_N": 1.17,
-          "mean_peak_force_N": 4.454,
-          "mean_force_margin_N": -0.63
-        },
-        "135": {
-          "success_rate": 0.0,
-          "broken_rate": 0.3333,
-          "drop_rate": 0.6667,
-          "mean_hold_force_N": 1.082,
-          "mean_peak_force_N": 4.076,
-          "mean_force_margin_N": -0.252
-        },
-        "180": {
-          "success_rate": 0.0,
-          "broken_rate": 0.2667,
-          "drop_rate": 0.6667,
-          "mean_hold_force_N": 1.341,
-          "mean_peak_force_N": 4.131,
-          "mean_force_margin_N": -0.307
-        }
-      }
-    },
-    {
-      "method": "D2_bc_init_sac",
-      "seed": 42,
-      "curve": [
-        {
-          "step": 2500,
-          "wall_s": 75.3,
-          "success_rate": 0.0667,
-          "broken_rate": 0.4667,
-          "drop_rate": 0.5333,
-          "mean_hold_force_N": 2.963,
-          "mean_peak_force_N": 4.43,
-          "mean_force_margin_N": -0.606
-        },
-        {
-          "step": 5000,
-          "wall_s": 175.1,
-          "success_rate": 0.2667,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 6.415,
-          "mean_peak_force_N": 5.119,
-          "mean_force_margin_N": -1.295
-        }
-      ],
-      "final_held_out": {
-        "success_rate": 0.24,
-        "broken_rate": 0.76,
-        "drop_rate": 0.2,
-        "mean_hold_force_N": 5.352,
-        "mean_peak_force_N": 5.529,
-        "mean_force_margin_N": -1.871
-      },
-      "tilt_sweep": {
-        "0": {
-          "success_rate": 0.2,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.0667,
-          "mean_hold_force_N": 5.557,
-          "mean_peak_force_N": 4.777,
-          "mean_force_margin_N": -0.954
-        },
-        "45": {
-          "success_rate": 0.2,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 5.585,
-          "mean_peak_force_N": 4.777,
-          "mean_force_margin_N": -0.954
-        },
-        "90": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 5.388,
-          "mean_peak_force_N": 4.877,
-          "mean_force_margin_N": -1.054
-        },
-        "135": {
-          "success_rate": 0.2667,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 6.415,
-          "mean_peak_force_N": 5.119,
-          "mean_force_margin_N": -1.295
-        },
-        "180": {
-          "success_rate": 0.2,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 6.506,
-          "mean_peak_force_N": 5.318,
-          "mean_force_margin_N": -1.494
-        }
-      }
-    },
-    {
-      "method": "D2_bc_init_sac",
-      "seed": 43,
-      "curve": [
-        {
-          "step": 2500,
-          "wall_s": 73.7,
-          "success_rate": 0.0,
-          "broken_rate": 0.1333,
-          "drop_rate": 0.8667,
-          "mean_hold_force_N": 1.053,
-          "mean_peak_force_N": 3.01,
-          "mean_force_margin_N": 0.814
-        },
-        {
-          "step": 5000,
-          "wall_s": 173.1,
-          "success_rate": 0.2,
-          "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 7.32,
-          "mean_peak_force_N": 6.275,
-          "mean_force_margin_N": -2.452
-        }
-      ],
-      "final_held_out": {
-        "success_rate": 0.2,
-        "broken_rate": 0.76,
-        "drop_rate": 0.2,
-        "mean_hold_force_N": 6.534,
-        "mean_peak_force_N": 6.321,
-        "mean_force_margin_N": -2.662
-      },
-      "tilt_sweep": {
-        "0": {
-          "success_rate": 0.2,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.0667,
-          "mean_hold_force_N": 6.437,
-          "mean_peak_force_N": 5.784,
-          "mean_force_margin_N": -1.96
-        },
-        "45": {
-          "success_rate": 0.2,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 7.707,
-          "mean_peak_force_N": 5.675,
-          "mean_force_margin_N": -1.851
-        },
-        "90": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.8,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 7.939,
-          "mean_peak_force_N": 5.911,
-          "mean_force_margin_N": -2.088
-        },
-        "135": {
-          "success_rate": 0.2,
-          "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 7.32,
-          "mean_peak_force_N": 6.275,
+          "mean_hold_force_N": 4.771,
+          "mean_peak_force_N": 6.276,
           "mean_force_margin_N": -2.452
         },
         "180": {
-          "success_rate": 0.2,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 7.804,
-          "mean_peak_force_N": 6.57,
-          "mean_force_margin_N": -2.746
+          "success_rate": 0.0,
+          "broken_rate": 0.6,
+          "drop_rate": 0.4,
+          "mean_hold_force_N": 4.083,
+          "mean_peak_force_N": 6.482,
+          "mean_force_margin_N": -2.658
         }
       }
     },
@@ -538,758 +957,678 @@
       "seed": 44,
       "curve": [
         {
-          "step": 2500,
-          "wall_s": 74.5,
-          "success_rate": 0.0667,
-          "broken_rate": 0.4,
-          "drop_rate": 0.6,
-          "mean_hold_force_N": 1.928,
-          "mean_peak_force_N": 3.807,
-          "mean_force_margin_N": 0.016
-        },
-        {
-          "step": 5000,
-          "wall_s": 174.2,
-          "success_rate": 0.2667,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 8.044,
-          "mean_peak_force_N": 5.458,
-          "mean_force_margin_N": -1.634
-        }
-      ],
-      "final_held_out": {
-        "success_rate": 0.24,
-        "broken_rate": 0.72,
-        "drop_rate": 0.24,
-        "mean_hold_force_N": 7.184,
-        "mean_peak_force_N": 5.635,
-        "mean_force_margin_N": -1.977
-      },
-      "tilt_sweep": {
-        "0": {
-          "success_rate": 0.2667,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.0667,
-          "mean_hold_force_N": 7.685,
-          "mean_peak_force_N": 5.386,
-          "mean_force_margin_N": -1.562
-        },
-        "45": {
-          "success_rate": 0.2667,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 7.447,
-          "mean_peak_force_N": 5.186,
-          "mean_force_margin_N": -1.363
-        },
-        "90": {
-          "success_rate": 0.2667,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 7.564,
-          "mean_peak_force_N": 5.332,
-          "mean_force_margin_N": -1.508
-        },
-        "135": {
-          "success_rate": 0.2667,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 8.044,
-          "mean_peak_force_N": 5.458,
-          "mean_force_margin_N": -1.634
-        },
-        "180": {
-          "success_rate": 0.2,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 8.199,
-          "mean_peak_force_N": 6.182,
-          "mean_force_margin_N": -2.358
-        }
-      }
-    },
-    {
-      "method": "D2_bc_init_sac",
-      "seed": 45,
-      "curve": [
-        {
-          "step": 2500,
-          "wall_s": 80.6,
-          "success_rate": 0.0667,
-          "broken_rate": 0.2667,
-          "drop_rate": 0.6667,
-          "mean_hold_force_N": 1.425,
-          "mean_peak_force_N": 3.496,
-          "mean_force_margin_N": 0.327
-        },
-        {
-          "step": 5000,
-          "wall_s": 185.6,
-          "success_rate": 0.2,
-          "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 7.061,
-          "mean_peak_force_N": 5.998,
-          "mean_force_margin_N": -2.174
-        }
-      ],
-      "final_held_out": {
-        "success_rate": 0.16,
-        "broken_rate": 0.84,
-        "drop_rate": 0.16,
-        "mean_hold_force_N": 6.642,
-        "mean_peak_force_N": 6.506,
-        "mean_force_margin_N": -2.847
-      },
-      "tilt_sweep": {
-        "0": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.8,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 6.634,
-          "mean_peak_force_N": 5.452,
-          "mean_force_margin_N": -1.629
-        },
-        "45": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.8,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 6.523,
-          "mean_peak_force_N": 5.489,
-          "mean_force_margin_N": -1.665
-        },
-        "90": {
-          "success_rate": 0.2,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 7.336,
-          "mean_peak_force_N": 5.609,
-          "mean_force_margin_N": -1.786
-        },
-        "135": {
-          "success_rate": 0.2,
-          "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 7.061,
-          "mean_peak_force_N": 5.998,
-          "mean_force_margin_N": -2.174
-        },
-        "180": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 6.448,
-          "mean_peak_force_N": 6.782,
-          "mean_force_margin_N": -2.958
-        }
-      }
-    },
-    {
-      "method": "D2_bc_init_sac",
-      "seed": 46,
-      "curve": [
-        {
-          "step": 2500,
-          "wall_s": 80.1,
+          "step": 25000,
+          "wall_s": 570.0,
           "success_rate": 0.0,
-          "broken_rate": 0.2667,
-          "drop_rate": 0.6667,
-          "mean_hold_force_N": 1.525,
-          "mean_peak_force_N": 3.742,
-          "mean_force_margin_N": 0.081
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 1.37,
+          "mean_peak_force_N": 6.605,
+          "mean_force_margin_N": -2.781
         },
         {
-          "step": 5000,
-          "wall_s": 184.8,
-          "success_rate": 0.1333,
-          "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 7.123,
-          "mean_peak_force_N": 5.962,
-          "mean_force_margin_N": -2.139
-        }
-      ],
-      "final_held_out": {
-        "success_rate": 0.16,
-        "broken_rate": 0.84,
-        "drop_rate": 0.16,
-        "mean_hold_force_N": 7.715,
-        "mean_peak_force_N": 6.611,
-        "mean_force_margin_N": -2.952
-      },
-      "tilt_sweep": {
-        "0": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 7.367,
-          "mean_peak_force_N": 5.545,
-          "mean_force_margin_N": -1.721
+          "step": 50000,
+          "wall_s": 1197.3,
+          "success_rate": 0.0,
+          "broken_rate": 0.9333,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 1.925,
+          "mean_peak_force_N": 7.294,
+          "mean_force_margin_N": -3.471
         },
-        "45": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 7.379,
-          "mean_peak_force_N": 5.661,
-          "mean_force_margin_N": -1.837
-        },
-        "90": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.8,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 8.57,
-          "mean_peak_force_N": 5.833,
-          "mean_force_margin_N": -2.009
-        },
-        "135": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 7.123,
-          "mean_peak_force_N": 5.962,
-          "mean_force_margin_N": -2.139
-        },
-        "180": {
+        {
+          "step": 75000,
+          "wall_s": 1792.6,
           "success_rate": 0.0667,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 1.236,
+          "mean_peak_force_N": 6.559,
+          "mean_force_margin_N": -2.735
+        },
+        {
+          "step": 100000,
+          "wall_s": 2390.2,
+          "success_rate": 0.2,
           "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 7.505,
-          "mean_peak_force_N": 6.328,
-          "mean_force_margin_N": -2.504
-        }
-      }
-    },
-    {
-      "method": "D3_rlpd",
-      "seed": 42,
-      "curve": [
-        {
-          "step": 2500,
-          "wall_s": 188.9,
-          "success_rate": 0.2,
-          "broken_rate": 0.6,
-          "drop_rate": 0.3333,
-          "mean_hold_force_N": 3.015,
-          "mean_peak_force_N": 5.208,
-          "mean_force_margin_N": -1.384
+          "mean_hold_force_N": 5.334,
+          "mean_peak_force_N": 6.159,
+          "mean_force_margin_N": -2.335
         },
         {
-          "step": 5000,
-          "wall_s": 391.1,
-          "success_rate": 0.2,
+          "step": 125000,
+          "wall_s": 2984.0,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 6.168,
+          "mean_peak_force_N": 6.052,
+          "mean_force_margin_N": -2.229
+        },
+        {
+          "step": 150000,
+          "wall_s": 3579.3,
+          "success_rate": 0.1333,
           "broken_rate": 0.7333,
           "drop_rate": 0.2667,
-          "mean_hold_force_N": 4.313,
-          "mean_peak_force_N": 4.982,
-          "mean_force_margin_N": -1.158
+          "mean_hold_force_N": 2.348,
+          "mean_peak_force_N": 6.727,
+          "mean_force_margin_N": -2.904
+        },
+        {
+          "step": 175000,
+          "wall_s": 4175.7,
+          "success_rate": 0.0,
+          "broken_rate": 0.8,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 7.283,
+          "mean_peak_force_N": 6.347,
+          "mean_force_margin_N": -2.523
+        },
+        {
+          "step": 200000,
+          "wall_s": 4771.2,
+          "success_rate": 0.1333,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 5.11,
+          "mean_peak_force_N": 6.086,
+          "mean_force_margin_N": -2.262
         }
       ],
       "final_held_out": {
-        "success_rate": 0.12,
+        "success_rate": 0.08,
         "broken_rate": 0.8,
         "drop_rate": 0.2,
-        "mean_hold_force_N": 3.437,
-        "mean_peak_force_N": 4.95,
-        "mean_force_margin_N": -1.291
+        "mean_hold_force_N": 4.419,
+        "mean_peak_force_N": 5.907,
+        "mean_force_margin_N": -2.248
       },
       "tilt_sweep": {
         "0": {
-          "success_rate": 0.2,
-          "broken_rate": 0.7333,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 4.703,
-          "mean_peak_force_N": 5.264,
-          "mean_force_margin_N": -1.441
+          "mean_hold_force_N": 5.378,
+          "mean_peak_force_N": 5.944,
+          "mean_force_margin_N": -2.121
         },
         "45": {
-          "success_rate": 0.2,
-          "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 4.455,
-          "mean_peak_force_N": 5.308,
-          "mean_force_margin_N": -1.485
+          "success_rate": 0.1333,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 5.14,
+          "mean_peak_force_N": 5.884,
+          "mean_force_margin_N": -2.061
         },
         "90": {
           "success_rate": 0.2,
           "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 4.618,
-          "mean_peak_force_N": 5.206,
-          "mean_force_margin_N": -1.382
-        },
-        "135": {
-          "success_rate": 0.2,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 4.313,
-          "mean_peak_force_N": 4.982,
-          "mean_force_margin_N": -1.158
-        },
-        "180": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 4.478,
-          "mean_peak_force_N": 5.811,
-          "mean_force_margin_N": -1.987
-        }
-      }
-    },
-    {
-      "method": "D3_rlpd",
-      "seed": 43,
-      "curve": [
-        {
-          "step": 2500,
-          "wall_s": 189.7,
-          "success_rate": 0.0667,
-          "broken_rate": 0.6667,
-          "drop_rate": 0.3333,
-          "mean_hold_force_N": 3.14,
-          "mean_peak_force_N": 4.777,
-          "mean_force_margin_N": -0.954
-        },
-        {
-          "step": 5000,
-          "wall_s": 392.1,
-          "success_rate": 0.1333,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 5.103,
-          "mean_peak_force_N": 5.95,
-          "mean_force_margin_N": -2.126
-        }
-      ],
-      "final_held_out": {
-        "success_rate": 0.08,
-        "broken_rate": 0.8,
-        "drop_rate": 0.16,
-        "mean_hold_force_N": 3.687,
-        "mean_peak_force_N": 5.727,
-        "mean_force_margin_N": -2.068
-      },
-      "tilt_sweep": {
-        "0": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.7333,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 5.392,
-          "mean_peak_force_N": 5.905,
-          "mean_force_margin_N": -2.081
-        },
-        "45": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.8,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 5.261,
-          "mean_peak_force_N": 5.923,
-          "mean_force_margin_N": -2.1
-        },
-        "90": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 5.12,
-          "mean_peak_force_N": 5.899,
-          "mean_force_margin_N": -2.075
-        },
-        "135": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 5.103,
-          "mean_peak_force_N": 5.95,
-          "mean_force_margin_N": -2.126
-        },
-        "180": {
-          "success_rate": 0.2,
-          "broken_rate": 0.6667,
-          "drop_rate": 0.3333,
-          "mean_hold_force_N": 4.565,
-          "mean_peak_force_N": 6.78,
-          "mean_force_margin_N": -2.957
-        }
-      }
-    },
-    {
-      "method": "D3_rlpd",
-      "seed": 44,
-      "curve": [
-        {
-          "step": 2500,
-          "wall_s": 192.5,
-          "success_rate": 0.2,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 4.702,
-          "mean_peak_force_N": 5.431,
-          "mean_force_margin_N": -1.607
-        },
-        {
-          "step": 5000,
-          "wall_s": 392.8,
-          "success_rate": 0.0667,
-          "broken_rate": 0.6667,
-          "drop_rate": 0.3333,
-          "mean_hold_force_N": 4.287,
-          "mean_peak_force_N": 5.882,
-          "mean_force_margin_N": -2.058
-        }
-      ],
-      "final_held_out": {
-        "success_rate": 0.08,
-        "broken_rate": 0.72,
-        "drop_rate": 0.28,
-        "mean_hold_force_N": 3.63,
-        "mean_peak_force_N": 5.957,
-        "mean_force_margin_N": -2.299
-      },
-      "tilt_sweep": {
-        "0": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.6667,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 4.503,
-          "mean_peak_force_N": 5.843,
+          "mean_hold_force_N": 4.863,
+          "mean_peak_force_N": 5.844,
           "mean_force_margin_N": -2.02
         },
-        "45": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.6667,
-          "drop_rate": 0.3333,
-          "mean_hold_force_N": 4.119,
-          "mean_peak_force_N": 5.755,
-          "mean_force_margin_N": -1.931
-        },
-        "90": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.6667,
-          "drop_rate": 0.3333,
-          "mean_hold_force_N": 4.346,
-          "mean_peak_force_N": 5.907,
-          "mean_force_margin_N": -2.083
-        },
         "135": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.6667,
-          "drop_rate": 0.3333,
-          "mean_hold_force_N": 4.287,
-          "mean_peak_force_N": 5.882,
-          "mean_force_margin_N": -2.058
+          "success_rate": 0.1333,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 5.11,
+          "mean_peak_force_N": 6.086,
+          "mean_force_margin_N": -2.262
         },
         "180": {
-          "success_rate": 0.0,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 4.397,
-          "mean_peak_force_N": 5.936,
-          "mean_force_margin_N": -2.113
+          "success_rate": 0.0667,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 5.191,
+          "mean_peak_force_N": 6.226,
+          "mean_force_margin_N": -2.403
         }
       }
     },
     {
-      "method": "D3_rlpd",
+      "method": "D2_bc_init_sac",
       "seed": 45,
       "curve": [
         {
-          "step": 2500,
-          "wall_s": 191.3,
+          "step": 25000,
+          "wall_s": 580.1,
           "success_rate": 0.0,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 0.508,
-          "mean_peak_force_N": 5.15,
-          "mean_force_margin_N": -1.326
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 0.97,
+          "mean_peak_force_N": 7.128,
+          "mean_force_margin_N": -3.305
         },
         {
-          "step": 5000,
-          "wall_s": 392.4,
+          "step": 50000,
+          "wall_s": 1171.4,
           "success_rate": 0.0,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 2.745,
-          "mean_peak_force_N": 5.823,
-          "mean_force_margin_N": -1.999
-        }
-      ],
-      "final_held_out": {
-        "success_rate": 0.04,
-        "broken_rate": 0.76,
-        "drop_rate": 0.24,
-        "mean_hold_force_N": 2.261,
-        "mean_peak_force_N": 5.743,
-        "mean_force_margin_N": -2.085
-      },
-      "tilt_sweep": {
-        "0": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.7333,
+          "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 2.62,
-          "mean_peak_force_N": 5.618,
-          "mean_force_margin_N": -1.794
+          "mean_hold_force_N": 0.993,
+          "mean_peak_force_N": 7.341,
+          "mean_force_margin_N": -3.517
         },
-        "45": {
-          "success_rate": 0.0,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 2.725,
-          "mean_peak_force_N": 5.646,
-          "mean_force_margin_N": -1.823
-        },
-        "90": {
-          "success_rate": 0.0,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 2.769,
-          "mean_peak_force_N": 5.671,
-          "mean_force_margin_N": -1.847
-        },
-        "135": {
-          "success_rate": 0.0,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2667,
-          "mean_hold_force_N": 2.745,
-          "mean_peak_force_N": 5.823,
-          "mean_force_margin_N": -1.999
-        },
-        "180": {
+        {
+          "step": 75000,
+          "wall_s": 1764.0,
           "success_rate": 0.0667,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 2.877,
-          "mean_peak_force_N": 6.986,
-          "mean_force_margin_N": -3.162
-        }
-      }
-    },
-    {
-      "method": "D3_rlpd",
-      "seed": 46,
-      "curve": [
-        {
-          "step": 2500,
-          "wall_s": 192.7,
-          "success_rate": 0.2,
-          "broken_rate": 0.8,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 4.857,
-          "mean_peak_force_N": 5.59,
-          "mean_force_margin_N": -1.766
-        },
-        {
-          "step": 5000,
-          "wall_s": 394.6,
-          "success_rate": 0.0667,
-          "broken_rate": 0.6,
-          "drop_rate": 0.3333,
-          "mean_hold_force_N": 2.084,
-          "mean_peak_force_N": 5.174,
-          "mean_force_margin_N": -1.35
-        }
-      ],
-      "final_held_out": {
-        "success_rate": 0.04,
-        "broken_rate": 0.6,
-        "drop_rate": 0.36,
-        "mean_hold_force_N": 1.53,
-        "mean_peak_force_N": 5.091,
-        "mean_force_margin_N": -1.432
-      },
-      "tilt_sweep": {
-        "0": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.7333,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 4.313,
-          "mean_peak_force_N": 5.748,
-          "mean_force_margin_N": -1.924
-        },
-        "45": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.8,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 3.82,
-          "mean_peak_force_N": 5.346,
-          "mean_force_margin_N": -1.522
-        },
-        "90": {
-          "success_rate": 0.0,
           "broken_rate": 0.8,
           "drop_rate": 0.2,
-          "mean_hold_force_N": 2.797,
-          "mean_peak_force_N": 5.604,
-          "mean_force_margin_N": -1.78
+          "mean_hold_force_N": 5.025,
+          "mean_peak_force_N": 5.537,
+          "mean_force_margin_N": -1.714
         },
-        "135": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.6,
-          "drop_rate": 0.3333,
-          "mean_hold_force_N": 2.084,
-          "mean_peak_force_N": 5.174,
-          "mean_force_margin_N": -1.35
-        },
-        "180": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.6667,
-          "drop_rate": 0.3333,
-          "mean_hold_force_N": 2.733,
-          "mean_peak_force_N": 5.237,
-          "mean_force_margin_N": -1.413
-        }
-      }
-    },
-    {
-      "method": "D4_residual",
-      "seed": 42,
-      "curve": [
         {
-          "step": 2500,
-          "wall_s": 84.5,
+          "step": 100000,
+          "wall_s": 2356.0,
           "success_rate": 0.0667,
           "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 0.626,
-          "mean_peak_force_N": 6.256,
-          "mean_force_margin_N": -2.432
+          "mean_hold_force_N": 1.856,
+          "mean_peak_force_N": 6.644,
+          "mean_force_margin_N": -2.82
         },
         {
-          "step": 5000,
-          "wall_s": 193.9,
+          "step": 125000,
+          "wall_s": 2961.6,
           "success_rate": 0.2,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 1.053,
+          "mean_peak_force_N": 5.532,
+          "mean_force_margin_N": -1.709
+        },
+        {
+          "step": 150000,
+          "wall_s": 3558.1,
+          "success_rate": 0.1333,
           "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 8.029,
+          "mean_peak_force_N": 6.506,
+          "mean_force_margin_N": -2.683
+        },
+        {
+          "step": 175000,
+          "wall_s": 4154.3,
+          "success_rate": 0.2,
+          "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 2.21,
-          "mean_peak_force_N": 5.61,
-          "mean_force_margin_N": -1.786
+          "mean_hold_force_N": 5.264,
+          "mean_peak_force_N": 7.406,
+          "mean_force_margin_N": -3.583
+        },
+        {
+          "step": 200000,
+          "wall_s": 4751.0,
+          "success_rate": 0.1333,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 6.416,
+          "mean_peak_force_N": 6.562,
+          "mean_force_margin_N": -2.738
         }
       ],
       "final_held_out": {
         "success_rate": 0.12,
-        "broken_rate": 0.8,
-        "drop_rate": 0.16,
-        "mean_hold_force_N": 1.833,
-        "mean_peak_force_N": 5.906,
-        "mean_force_margin_N": -2.247
+        "broken_rate": 0.88,
+        "drop_rate": 0.12,
+        "mean_hold_force_N": 5.627,
+        "mean_peak_force_N": 6.393,
+        "mean_force_margin_N": -2.734
       },
       "tilt_sweep": {
         "0": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.8667,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 1.723,
-          "mean_peak_force_N": 5.629,
-          "mean_force_margin_N": -1.806
+          "success_rate": 0.2,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 8.322,
+          "mean_peak_force_N": 6.391,
+          "mean_force_margin_N": -2.568
         },
         "45": {
           "success_rate": 0.1333,
-          "broken_rate": 0.8667,
+          "broken_rate": 0.8,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 1.795,
-          "mean_peak_force_N": 5.631,
-          "mean_force_margin_N": -1.808
+          "mean_hold_force_N": 7.125,
+          "mean_peak_force_N": 6.298,
+          "mean_force_margin_N": -2.474
         },
         "90": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.8,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 2.171,
-          "mean_peak_force_N": 5.662,
-          "mean_force_margin_N": -1.839
+          "success_rate": 0.2,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 7.998,
+          "mean_peak_force_N": 6.627,
+          "mean_force_margin_N": -2.803
         },
         "135": {
-          "success_rate": 0.2,
-          "broken_rate": 0.8,
+          "success_rate": 0.1333,
+          "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 2.21,
-          "mean_peak_force_N": 5.61,
-          "mean_force_margin_N": -1.786
+          "mean_hold_force_N": 6.416,
+          "mean_peak_force_N": 6.562,
+          "mean_force_margin_N": -2.738
         },
         "180": {
           "success_rate": 0.1333,
           "broken_rate": 0.8,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 2.32,
-          "mean_peak_force_N": 6.238,
-          "mean_force_margin_N": -2.414
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 6.324,
+          "mean_peak_force_N": 6.816,
+          "mean_force_margin_N": -2.993
         }
       }
     },
     {
-      "method": "D4_residual",
-      "seed": 43,
+      "method": "D2_bc_init_sac",
+      "seed": 46,
       "curve": [
         {
-          "step": 2500,
-          "wall_s": 87.5,
+          "step": 25000,
+          "wall_s": 576.3,
           "success_rate": 0.0,
-          "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 0.476,
-          "mean_peak_force_N": 6.222,
-          "mean_force_margin_N": -2.398
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 1.858,
+          "mean_peak_force_N": 6.542,
+          "mean_force_margin_N": -2.718
         },
         {
-          "step": 5000,
-          "wall_s": 193.5,
+          "step": 50000,
+          "wall_s": 1168.0,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.312,
+          "mean_peak_force_N": 7.041,
+          "mean_force_margin_N": -3.217
+        },
+        {
+          "step": 75000,
+          "wall_s": 1761.5,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 4.446,
+          "mean_peak_force_N": 7.295,
+          "mean_force_margin_N": -3.471
+        },
+        {
+          "step": 100000,
+          "wall_s": 2355.9,
           "success_rate": 0.0667,
           "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 1.243,
-          "mean_peak_force_N": 6.207,
-          "mean_force_margin_N": -2.383
+          "mean_hold_force_N": 3.687,
+          "mean_peak_force_N": 6.93,
+          "mean_force_margin_N": -3.106
+        },
+        {
+          "step": 125000,
+          "wall_s": 2961.0,
+          "success_rate": 0.1333,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 7.039,
+          "mean_peak_force_N": 6.148,
+          "mean_force_margin_N": -2.324
+        },
+        {
+          "step": 150000,
+          "wall_s": 3556.0,
+          "success_rate": 0.1333,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 5.223,
+          "mean_peak_force_N": 5.291,
+          "mean_force_margin_N": -1.468
+        },
+        {
+          "step": 175000,
+          "wall_s": 4152.2,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 9.226,
+          "mean_peak_force_N": 6.286,
+          "mean_force_margin_N": -2.462
+        },
+        {
+          "step": 200000,
+          "wall_s": 4749.8,
+          "success_rate": 0.1333,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 8.401,
+          "mean_peak_force_N": 6.256,
+          "mean_force_margin_N": -2.432
         }
       ],
       "final_held_out": {
         "success_rate": 0.08,
         "broken_rate": 0.88,
-        "drop_rate": 0.12,
-        "mean_hold_force_N": 1.852,
-        "mean_peak_force_N": 6.301,
-        "mean_force_margin_N": -2.643
+        "drop_rate": 0.08,
+        "mean_hold_force_N": 6.966,
+        "mean_peak_force_N": 6.331,
+        "mean_force_margin_N": -2.672
       },
       "tilt_sweep": {
         "0": {
           "success_rate": 0.1333,
           "broken_rate": 0.8,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 1.703,
-          "mean_peak_force_N": 6.191,
-          "mean_force_margin_N": -2.367
+          "mean_hold_force_N": 8.254,
+          "mean_peak_force_N": 6.126,
+          "mean_force_margin_N": -2.303
         },
         "45": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.8667,
+          "success_rate": 0.1333,
+          "broken_rate": 0.7333,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 1.796,
-          "mean_peak_force_N": 6.263,
-          "mean_force_margin_N": -2.439
+          "mean_hold_force_N": 7.956,
+          "mean_peak_force_N": 6.135,
+          "mean_force_margin_N": -2.312
         },
         "90": {
           "success_rate": 0.0667,
+          "broken_rate": 0.8,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 7.987,
+          "mean_peak_force_N": 6.245,
+          "mean_force_margin_N": -2.422
+        },
+        "135": {
+          "success_rate": 0.1333,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 8.401,
+          "mean_peak_force_N": 6.256,
+          "mean_force_margin_N": -2.432
+        },
+        "180": {
+          "success_rate": 0.2,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 8.181,
+          "mean_peak_force_N": 6.779,
+          "mean_force_margin_N": -2.955
+        }
+      }
+    },
+    {
+      "method": "D4_residual",
+      "seed": 42,
+      "curve": [
+        {
+          "step": 25000,
+          "wall_s": 624.5,
+          "success_rate": 0.0667,
           "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 1.738,
-          "mean_peak_force_N": 6.293,
-          "mean_force_margin_N": -2.469
+          "mean_hold_force_N": 1.479,
+          "mean_peak_force_N": 6.284,
+          "mean_force_margin_N": -2.46
+        },
+        {
+          "step": 50000,
+          "wall_s": 1214.6,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 0.828,
+          "mean_peak_force_N": 6.39,
+          "mean_force_margin_N": -2.566
+        },
+        {
+          "step": 75000,
+          "wall_s": 1805.9,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 2.465,
+          "mean_peak_force_N": 6.539,
+          "mean_force_margin_N": -2.715
+        },
+        {
+          "step": 100000,
+          "wall_s": 2398.8,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.33,
+          "mean_peak_force_N": 6.56,
+          "mean_force_margin_N": -2.736
+        },
+        {
+          "step": 125000,
+          "wall_s": 3002.3,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.613,
+          "mean_peak_force_N": 6.598,
+          "mean_force_margin_N": -2.774
+        },
+        {
+          "step": 150000,
+          "wall_s": 3597.1,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.156,
+          "mean_peak_force_N": 6.746,
+          "mean_force_margin_N": -2.922
+        },
+        {
+          "step": 175000,
+          "wall_s": 4190.8,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.543,
+          "mean_peak_force_N": 6.952,
+          "mean_force_margin_N": -3.128
+        },
+        {
+          "step": 200000,
+          "wall_s": 4788.6,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.263,
+          "mean_peak_force_N": 7.118,
+          "mean_force_margin_N": -3.294
+        }
+      ],
+      "final_held_out": {
+        "success_rate": 0.04,
+        "broken_rate": 0.88,
+        "drop_rate": 0.12,
+        "mean_hold_force_N": 3.054,
+        "mean_peak_force_N": 7.106,
+        "mean_force_margin_N": -3.447
+      },
+      "tilt_sweep": {
+        "0": {
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 1.612,
+          "mean_peak_force_N": 6.944,
+          "mean_force_margin_N": -3.121
+        },
+        "45": {
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.617,
+          "mean_peak_force_N": 7.039,
+          "mean_force_margin_N": -3.215
+        },
+        "90": {
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.646,
+          "mean_peak_force_N": 7.043,
+          "mean_force_margin_N": -3.219
         },
         "135": {
           "success_rate": 0.0667,
           "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 1.243,
-          "mean_peak_force_N": 6.207,
-          "mean_force_margin_N": -2.383
+          "mean_hold_force_N": 1.263,
+          "mean_peak_force_N": 7.118,
+          "mean_force_margin_N": -3.294
         },
         "180": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.8,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 1.012,
+          "mean_hold_force_N": 1.444,
+          "mean_peak_force_N": 7.195,
+          "mean_force_margin_N": -3.371
+        }
+      }
+    },
+    {
+      "method": "D4_residual",
+      "seed": 43,
+      "curve": [
+        {
+          "step": 25000,
+          "wall_s": 589.0,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 2.472,
           "mean_peak_force_N": 6.641,
           "mean_force_margin_N": -2.817
+        },
+        {
+          "step": 50000,
+          "wall_s": 1183.7,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.501,
+          "mean_peak_force_N": 6.526,
+          "mean_force_margin_N": -2.702
+        },
+        {
+          "step": 75000,
+          "wall_s": 1778.6,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.2,
+          "mean_peak_force_N": 6.594,
+          "mean_force_margin_N": -2.77
+        },
+        {
+          "step": 100000,
+          "wall_s": 2373.3,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.152,
+          "mean_peak_force_N": 6.333,
+          "mean_force_margin_N": -2.509
+        },
+        {
+          "step": 125000,
+          "wall_s": 3026.0,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.245,
+          "mean_peak_force_N": 6.802,
+          "mean_force_margin_N": -2.978
+        },
+        {
+          "step": 150000,
+          "wall_s": 3647.2,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.397,
+          "mean_peak_force_N": 6.635,
+          "mean_force_margin_N": -2.812
+        },
+        {
+          "step": 175000,
+          "wall_s": 4321.3,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.754,
+          "mean_peak_force_N": 6.289,
+          "mean_force_margin_N": -2.466
+        },
+        {
+          "step": 200000,
+          "wall_s": 4970.9,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.089,
+          "mean_peak_force_N": 6.754,
+          "mean_force_margin_N": -2.93
+        }
+      ],
+      "final_held_out": {
+        "success_rate": 0.04,
+        "broken_rate": 0.88,
+        "drop_rate": 0.12,
+        "mean_hold_force_N": 0.985,
+        "mean_peak_force_N": 6.878,
+        "mean_force_margin_N": -3.22
+      },
+      "tilt_sweep": {
+        "0": {
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.168,
+          "mean_peak_force_N": 6.764,
+          "mean_force_margin_N": -2.94
+        },
+        "45": {
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.181,
+          "mean_peak_force_N": 6.797,
+          "mean_force_margin_N": -2.973
+        },
+        "90": {
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.146,
+          "mean_peak_force_N": 6.791,
+          "mean_force_margin_N": -2.968
+        },
+        "135": {
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.089,
+          "mean_peak_force_N": 6.754,
+          "mean_force_margin_N": -2.93
+        },
+        "180": {
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.214,
+          "mean_peak_force_N": 8.02,
+          "mean_force_margin_N": -4.197
         }
       }
     },
@@ -1298,74 +1637,134 @@
       "seed": 44,
       "curve": [
         {
-          "step": 2500,
-          "wall_s": 88.4,
-          "success_rate": 0.0667,
-          "broken_rate": 0.8,
+          "step": 25000,
+          "wall_s": 589.2,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 1.041,
-          "mean_peak_force_N": 6.168,
-          "mean_force_margin_N": -2.344
+          "mean_hold_force_N": 0.638,
+          "mean_peak_force_N": 5.766,
+          "mean_force_margin_N": -1.942
         },
         {
-          "step": 5000,
-          "wall_s": 194.6,
+          "step": 50000,
+          "wall_s": 1184.6,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.293,
+          "mean_peak_force_N": 6.722,
+          "mean_force_margin_N": -2.899
+        },
+        {
+          "step": 75000,
+          "wall_s": 1779.8,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 2.694,
+          "mean_peak_force_N": 6.49,
+          "mean_force_margin_N": -2.666
+        },
+        {
+          "step": 100000,
+          "wall_s": 2376.0,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.194,
+          "mean_peak_force_N": 6.561,
+          "mean_force_margin_N": -2.738
+        },
+        {
+          "step": 125000,
+          "wall_s": 3030.1,
           "success_rate": 0.0667,
           "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 0.74,
-          "mean_peak_force_N": 6.305,
-          "mean_force_margin_N": -2.482
+          "mean_hold_force_N": 1.648,
+          "mean_peak_force_N": 6.428,
+          "mean_force_margin_N": -2.604
+        },
+        {
+          "step": 150000,
+          "wall_s": 3652.5,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.313,
+          "mean_peak_force_N": 6.806,
+          "mean_force_margin_N": -2.982
+        },
+        {
+          "step": 175000,
+          "wall_s": 4327.8,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.314,
+          "mean_peak_force_N": 6.733,
+          "mean_force_margin_N": -2.909
+        },
+        {
+          "step": 200000,
+          "wall_s": 4977.5,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.28,
+          "mean_peak_force_N": 6.84,
+          "mean_force_margin_N": -3.017
         }
       ],
       "final_held_out": {
-        "success_rate": 0.08,
+        "success_rate": 0.04,
         "broken_rate": 0.84,
         "drop_rate": 0.16,
-        "mean_hold_force_N": 0.759,
-        "mean_peak_force_N": 6.297,
-        "mean_force_margin_N": -2.639
+        "mean_hold_force_N": 1.44,
+        "mean_peak_force_N": 6.882,
+        "mean_force_margin_N": -3.223
       },
       "tilt_sweep": {
         "0": {
           "success_rate": 0.0,
           "broken_rate": 0.8667,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 0.76,
-          "mean_peak_force_N": 6.322,
-          "mean_force_margin_N": -2.499
+          "drop_rate": 0.0667,
+          "mean_hold_force_N": 1.688,
+          "mean_peak_force_N": 6.886,
+          "mean_force_margin_N": -3.062
         },
         "45": {
           "success_rate": 0.0,
           "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 0.751,
-          "mean_peak_force_N": 6.311,
-          "mean_force_margin_N": -2.487
+          "mean_hold_force_N": 1.335,
+          "mean_peak_force_N": 6.837,
+          "mean_force_margin_N": -3.014
         },
         "90": {
           "success_rate": 0.0,
           "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 0.724,
-          "mean_peak_force_N": 6.309,
-          "mean_force_margin_N": -2.486
+          "mean_hold_force_N": 1.324,
+          "mean_peak_force_N": 6.892,
+          "mean_force_margin_N": -3.068
         },
         "135": {
-          "success_rate": 0.0667,
+          "success_rate": 0.0,
           "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 0.74,
-          "mean_peak_force_N": 6.305,
-          "mean_force_margin_N": -2.482
+          "mean_hold_force_N": 1.28,
+          "mean_peak_force_N": 6.84,
+          "mean_force_margin_N": -3.017
         },
         "180": {
           "success_rate": 0.0,
           "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 0.802,
-          "mean_peak_force_N": 7.077,
-          "mean_force_margin_N": -3.254
+          "mean_hold_force_N": 1.343,
+          "mean_peak_force_N": 7.75,
+          "mean_force_margin_N": -3.927
         }
       }
     },
@@ -1374,150 +1773,134 @@
       "seed": 45,
       "curve": [
         {
-          "step": 2500,
-          "wall_s": 87.5,
-          "success_rate": 0.0667,
-          "broken_rate": 0.8667,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 0.617,
-          "mean_peak_force_N": 6.381,
-          "mean_force_margin_N": -2.557
-        },
-        {
-          "step": 5000,
-          "wall_s": 193.7,
-          "success_rate": 0.0667,
-          "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 1.691,
-          "mean_peak_force_N": 5.837,
-          "mean_force_margin_N": -2.014
-        }
-      ],
-      "final_held_out": {
-        "success_rate": 0.04,
-        "broken_rate": 0.84,
-        "drop_rate": 0.16,
-        "mean_hold_force_N": 1.43,
-        "mean_peak_force_N": 6.004,
-        "mean_force_margin_N": -2.345
-      },
-      "tilt_sweep": {
-        "0": {
-          "success_rate": 0.1333,
-          "broken_rate": 0.8,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 2.035,
-          "mean_peak_force_N": 5.869,
-          "mean_force_margin_N": -2.045
-        },
-        "45": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.8,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 1.738,
-          "mean_peak_force_N": 5.886,
-          "mean_force_margin_N": -2.062
-        },
-        "90": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 1.74,
-          "mean_peak_force_N": 5.817,
-          "mean_force_margin_N": -1.993
-        },
-        "135": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 1.691,
-          "mean_peak_force_N": 5.837,
-          "mean_force_margin_N": -2.014
-        },
-        "180": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.8,
-          "drop_rate": 0.2,
-          "mean_hold_force_N": 1.905,
-          "mean_peak_force_N": 6.416,
-          "mean_force_margin_N": -2.592
-        }
-      }
-    },
-    {
-      "method": "D4_residual",
-      "seed": 46,
-      "curve": [
-        {
-          "step": 2500,
-          "wall_s": 45.2,
+          "step": 25000,
+          "wall_s": 590.0,
           "success_rate": 0.0,
           "broken_rate": 0.8,
           "drop_rate": 0.2,
-          "mean_hold_force_N": 1.721,
-          "mean_peak_force_N": 6.459,
-          "mean_force_margin_N": -2.635
+          "mean_hold_force_N": 3.054,
+          "mean_peak_force_N": 6.419,
+          "mean_force_margin_N": -2.596
         },
         {
-          "step": 5000,
-          "wall_s": 99.1,
+          "step": 50000,
+          "wall_s": 1183.2,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 0.884,
+          "mean_peak_force_N": 6.22,
+          "mean_force_margin_N": -2.396
+        },
+        {
+          "step": 75000,
+          "wall_s": 1778.0,
           "success_rate": 0.0667,
           "broken_rate": 0.8667,
           "drop_rate": 0.1333,
-          "mean_hold_force_N": 0.519,
-          "mean_peak_force_N": 6.064,
-          "mean_force_margin_N": -2.24
+          "mean_hold_force_N": 1.172,
+          "mean_peak_force_N": 6.25,
+          "mean_force_margin_N": -2.426
+        },
+        {
+          "step": 100000,
+          "wall_s": 2373.5,
+          "success_rate": 0.2,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.996,
+          "mean_peak_force_N": 6.299,
+          "mean_force_margin_N": -2.475
+        },
+        {
+          "step": 125000,
+          "wall_s": 3035.7,
+          "success_rate": 0.0,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.263,
+          "mean_peak_force_N": 6.339,
+          "mean_force_margin_N": -2.515
+        },
+        {
+          "step": 150000,
+          "wall_s": 3651.9,
+          "success_rate": 0.0667,
+          "broken_rate": 0.7333,
+          "drop_rate": 0.2667,
+          "mean_hold_force_N": 1.723,
+          "mean_peak_force_N": 6.093,
+          "mean_force_margin_N": -2.269
+        },
+        {
+          "step": 175000,
+          "wall_s": 4324.7,
+          "success_rate": 0.0667,
+          "broken_rate": 0.8667,
+          "drop_rate": 0.1333,
+          "mean_hold_force_N": 1.147,
+          "mean_peak_force_N": 6.529,
+          "mean_force_margin_N": -2.706
+        },
+        {
+          "step": 200000,
+          "wall_s": 4993.5,
+          "success_rate": 0.0,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 1.001,
+          "mean_peak_force_N": 6.375,
+          "mean_force_margin_N": -2.551
         }
       ],
       "final_held_out": {
         "success_rate": 0.04,
-        "broken_rate": 0.84,
-        "drop_rate": 0.16,
-        "mean_hold_force_N": 1.103,
-        "mean_peak_force_N": 6.545,
-        "mean_force_margin_N": -2.886
+        "broken_rate": 0.8,
+        "drop_rate": 0.2,
+        "mean_hold_force_N": 1.764,
+        "mean_peak_force_N": 6.568,
+        "mean_force_margin_N": -2.909
       },
       "tilt_sweep": {
         "0": {
           "success_rate": 0.0,
           "broken_rate": 0.8,
           "drop_rate": 0.2,
-          "mean_hold_force_N": 0.526,
-          "mean_peak_force_N": 5.972,
-          "mean_force_margin_N": -2.148
+          "mean_hold_force_N": 1.12,
+          "mean_peak_force_N": 6.382,
+          "mean_force_margin_N": -2.558
         },
         "45": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.8667,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 0.473,
-          "mean_peak_force_N": 6.023,
-          "mean_force_margin_N": -2.199
-        },
-        "90": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.8667,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 0.547,
-          "mean_peak_force_N": 6.067,
-          "mean_force_margin_N": -2.243
-        },
-        "135": {
-          "success_rate": 0.0667,
-          "broken_rate": 0.8667,
-          "drop_rate": 0.1333,
-          "mean_hold_force_N": 0.519,
-          "mean_peak_force_N": 6.064,
-          "mean_force_margin_N": -2.24
-        },
-        "180": {
-          "success_rate": 0.0667,
+          "success_rate": 0.0,
           "broken_rate": 0.8,
           "drop_rate": 0.2,
-          "mean_hold_force_N": 0.585,
-          "mean_peak_force_N": 6.89,
-          "mean_force_margin_N": -3.066
+          "mean_hold_force_N": 1.089,
+          "mean_peak_force_N": 6.396,
+          "mean_force_margin_N": -2.572
+        },
+        "90": {
+          "success_rate": 0.0,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 1.047,
+          "mean_peak_force_N": 6.455,
+          "mean_force_margin_N": -2.631
+        },
+        "135": {
+          "success_rate": 0.0,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 1.001,
+          "mean_peak_force_N": 6.375,
+          "mean_force_margin_N": -2.551
+        },
+        "180": {
+          "success_rate": 0.0,
+          "broken_rate": 0.8,
+          "drop_rate": 0.2,
+          "mean_hold_force_N": 1.03,
+          "mean_peak_force_N": 6.52,
+          "mean_force_margin_N": -2.696
         }
       }
     }
