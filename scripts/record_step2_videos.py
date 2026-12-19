@@ -10,6 +10,7 @@ Render close-camera videos/GIFs for Step 2 deliverables:
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 from pathlib import Path
 import sys
 
@@ -70,29 +71,40 @@ def record_case(
     frames = []
     ep_succ = False
     peak_f = 0.0
-    for step in range(160):
+    stop_reason = "max_steps"
+    steps_run = 0
+    for step in range(180):
         x = ((obs - obs_mean) / obs_std).astype(np.float32)
         act, _ = actor.sample(torch.from_numpy(x).unsqueeze(0), deterministic=True)
         obs, _, term, trunc, info = env.step(act.squeeze(0).numpy())
+        steps_run = step + 1
         ep_succ = ep_succ or bool(info["is_success"])
         peak_f = max(peak_f, float(info.get("peak_force", 0.0)))
-        if step % 2 == 0:
-            renderer.update_scene(env.data, camera=cam)
-            frames.append(renderer.render())
+        renderer.update_scene(env.data, camera=cam)
+        frames.append(renderer.render())
         if term or trunc:
+            if info.get("broken"):
+                stop_reason = "broken"
+            elif info.get("dropped"):
+                stop_reason = "dropped"
+            else:
+                stop_reason = "truncated"
             break
 
     renderer.close()
     env.close()
 
     gif_path = out_dir / f"{name}.gif"
-    imageio.mimsave(gif_path, frames, fps=20, loop=0)
+    imageio.mimsave(gif_path, frames, fps=25, loop=0)
     return {
         "case": name,
         "object_type": object_type,
         "split": split,
         "tilt_deg": tilt_deg,
-        "break_force": float(info.get("break_force", 0.0)),
+        "steps_run": steps_run,
+        "stop_reason": stop_reason,
+        "max_hold": int(info.get("max_hold", 0)),
+        "break_force": round(float(info.get("break_force", 0.0)), 2),
         "success": ep_succ,
         "broken": bool(info.get("broken", False)),
         "peak_force_N": round(peak_f, 3),
@@ -103,7 +115,8 @@ def record_case(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--ckpt", type=str, default=str(PROJECT_DIR / "runs" / "step2_rl" / "D2_bc_init_sac_s42" / "actor.pt"))
-    parser.add_argument("--out-dir", type=str, default=str(PROJECT_DIR / "results" / "videos_step2"))
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    parser.add_argument("--out-dir", type=str, default=str(PROJECT_DIR / "results" / f"videos_step2_{ts}"))
     args = parser.parse_args()
 
     out_dir = Path(args.out_dir)
@@ -117,6 +130,8 @@ def main() -> None:
     actor.eval()
 
     cases = [
+        ("train_sphere_45deg", "sphere", "train", 45.0, 15.0),
+        ("train_box_45deg", "box", "train", 45.0, 15.0),
         ("heldout_sphere", "sphere", "held_out", 45.0, None),
         ("heldout_box", "box", "held_out", 45.0, None),
         ("flat_slab", "flat", "held_out", 0.0, None),
