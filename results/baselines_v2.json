@@ -1,0 +1,270 @@
+{
+  "max_tilt_deg": 135.0,
+  "pulse_max": 2.0,
+  "rows": [
+    {
+      "policy": "open_hand",
+      "split": "train",
+      "episodes": 100,
+      "success": 0.0,
+      "broken": 0.0,
+      "dropped": 0.96,
+      "mean_hold_force_N": 0.0,
+      "force_margin_N": 11.674,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "open_hand",
+      "split": "ood_size",
+      "episodes": 100,
+      "success": 0.0,
+      "broken": 0.0,
+      "dropped": 0.96,
+      "mean_hold_force_N": 0.0,
+      "force_margin_N": 11.619,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "open_hand",
+      "split": "ood_mass",
+      "episodes": 100,
+      "success": 0.0,
+      "broken": 0.0,
+      "dropped": 0.92,
+      "mean_hold_force_N": 0.0,
+      "force_margin_N": 11.051,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "open_hand",
+      "split": "ood_shape",
+      "episodes": 100,
+      "success": 0.0,
+      "broken": 0.0,
+      "dropped": 1.0,
+      "mean_hold_force_N": 0.0,
+      "force_margin_N": 10.268,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "open_hand",
+      "split": "ood_friction",
+      "episodes": 100,
+      "success": 0.0,
+      "broken": 0.0,
+      "dropped": 0.98,
+      "mean_hold_force_N": 0.0,
+      "force_margin_N": 11.605,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "open_hand",
+      "split": "ood_fragile",
+      "episodes": 100,
+      "success": 0.0,
+      "broken": 0.0,
+      "dropped": 0.96,
+      "mean_hold_force_N": 0.0,
+      "force_margin_N": 4.576,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "constant_close",
+      "split": "train",
+      "episodes": 100,
+      "success": 0.3,
+      "broken": 0.13,
+      "dropped": 0.33,
+      "mean_hold_force_N": 4.264,
+      "force_margin_N": 6.76,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "constant_close",
+      "split": "ood_size",
+      "episodes": 100,
+      "success": 0.36,
+      "broken": 0.36,
+      "dropped": 0.18,
+      "mean_hold_force_N": 7.647,
+      "force_margin_N": 3.642,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "constant_close",
+      "split": "ood_mass",
+      "episodes": 100,
+      "success": 0.3,
+      "broken": 0.23,
+      "dropped": 0.29,
+      "mean_hold_force_N": 4.729,
+      "force_margin_N": 5.165,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "constant_close",
+      "split": "ood_shape",
+      "episodes": 100,
+      "success": 0.21,
+      "broken": 0.14,
+      "dropped": 0.35,
+      "mean_hold_force_N": 2.0,
+      "force_margin_N": 6.334,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "constant_close",
+      "split": "ood_friction",
+      "episodes": 100,
+      "success": 0.15,
+      "broken": 0.22,
+      "dropped": 0.38,
+      "mean_hold_force_N": 3.301,
+      "force_margin_N": 5.369,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "constant_close",
+      "split": "ood_fragile",
+      "episodes": 100,
+      "success": 0.12,
+      "broken": 0.48,
+      "dropped": 0.31,
+      "mean_hold_force_N": 1.81,
+      "force_margin_N": 0.904,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "open_loop_ramp",
+      "split": "train",
+      "episodes": 100,
+      "success": 0.16,
+      "broken": 0.02,
+      "dropped": 0.62,
+      "mean_hold_force_N": 2.335,
+      "force_margin_N": 8.35,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "open_loop_ramp",
+      "split": "ood_size",
+      "episodes": 100,
+      "success": 0.11,
+      "broken": 0.04,
+      "dropped": 0.69,
+      "mean_hold_force_N": 1.53,
+      "force_margin_N": 8.184,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "open_loop_ramp",
+      "split": "ood_mass",
+      "episodes": 100,
+      "success": 0.18,
+      "broken": 0.07,
+      "dropped": 0.52,
+      "mean_hold_force_N": 2.425,
+      "force_margin_N": 6.521,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "open_loop_ramp",
+      "split": "ood_shape",
+      "episodes": 100,
+      "success": 0.09,
+      "broken": 0.05,
+      "dropped": 0.78,
+      "mean_hold_force_N": 1.482,
+      "force_margin_N": 8.335,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "open_loop_ramp",
+      "split": "ood_friction",
+      "episodes": 100,
+      "success": 0.14,
+      "broken": 0.01,
+      "dropped": 0.8,
+      "mean_hold_force_N": 1.984,
+      "force_margin_N": 9.141,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "open_loop_ramp",
+      "split": "ood_fragile",
+      "episodes": 100,
+      "success": 0.1,
+      "broken": 0.21,
+      "dropped": 0.61,
+      "mean_hold_force_N": 1.26,
+      "force_margin_N": 1.625,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "reactive_demonstrator",
+      "split": "train",
+      "episodes": 100,
+      "success": 0.53,
+      "broken": 0.03,
+      "dropped": 0.22,
+      "mean_hold_force_N": 5.312,
+      "force_margin_N": 7.06,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "reactive_demonstrator",
+      "split": "ood_size",
+      "episodes": 100,
+      "success": 0.64,
+      "broken": 0.08,
+      "dropped": 0.32,
+      "mean_hold_force_N": 6.782,
+      "force_margin_N": 5.883,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "reactive_demonstrator",
+      "split": "ood_mass",
+      "episodes": 100,
+      "success": 0.54,
+      "broken": 0.07,
+      "dropped": 0.18,
+      "mean_hold_force_N": 6.265,
+      "force_margin_N": 5.493,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "reactive_demonstrator",
+      "split": "ood_shape",
+      "episodes": 100,
+      "success": 0.39,
+      "broken": 0.02,
+      "dropped": 0.43,
+      "mean_hold_force_N": 3.405,
+      "force_margin_N": 7.066,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "reactive_demonstrator",
+      "split": "ood_friction",
+      "episodes": 100,
+      "success": 0.41,
+      "broken": 0.07,
+      "dropped": 0.36,
+      "mean_hold_force_N": 5.356,
+      "force_margin_N": 5.546,
+      "break_resampled_frac": 0.0
+    },
+    {
+      "policy": "reactive_demonstrator",
+      "split": "ood_fragile",
+      "episodes": 100,
+      "success": 0.3,
+      "broken": 0.2,
+      "dropped": 0.28,
+      "mean_hold_force_N": 2.786,
+      "force_margin_N": 0.768,
+      "break_resampled_frac": 0.0
+    }
+  ]
+}

@@ -45,6 +45,8 @@ MODE_OBJECT_COMPAT: dict[str, tuple[str, ...]] = {
 ACTIVE_GRASP_MODES: tuple[str, ...] = tuple(m for m, fams in MODE_OBJECT_COMPAT.items() if fams)
 
 SPLIT_PATH = Path(__file__).resolve().parent.parent / "configs" / "object_split.json"
+SPLIT_V2_PATH = Path(__file__).resolve().parent.parent / "configs" / "object_split_v2.json"
+VALID_SPLITS = ("train", "held_out", "ood_size", "ood_mass", "ood_shape", "ood_friction", "ood_fragile")
 
 
 def contact_summary(
@@ -106,7 +108,7 @@ class RoboticHandEnvV2(gym.Env):
             raise ValueError(f"Invalid object_type: {object_type}")
         if grasp_mode != "random" and grasp_mode not in GRASP_MODES:
             raise ValueError(f"Invalid grasp_mode: {grasp_mode}")
-        if split not in ("train", "held_out"):
+        if split not in VALID_SPLITS:
             raise ValueError(f"Invalid split: {split}")
 
         self.render_mode = render_mode
@@ -130,11 +132,13 @@ class RoboticHandEnvV2(gym.Env):
         self.excess_force_weight = excess_force_weight
         self.break_penalty = break_penalty
 
-        self._split_cfg = (
-            json.loads(SPLIT_PATH.read_text(encoding="utf-8"))
-            if SPLIT_PATH.exists()
-            else {}
-        )
+        self._split_cfg = {}
+        if SPLIT_PATH.exists():
+            self._split_cfg.update(json.loads(SPLIT_PATH.read_text(encoding="utf-8")))
+        if SPLIT_V2_PATH.exists():
+            self._split_cfg.update(json.loads(SPLIT_V2_PATH.read_text(encoding="utf-8")))
+        self._sample_count = 0
+        self._break_resampled_count = 0
 
         scene_path = Path(__file__).resolve().parent.parent / "assets" / "scene.xml"
         self.model = mujoco.MjModel.from_xml_path(str(scene_path))
@@ -180,6 +184,7 @@ class RoboticHandEnvV2(gym.Env):
             gid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, cfg["geom"])
             sid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SITE, cfg["site"])
             jid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_JOINT, cfg["joint"])
+            self.model.geom_priority[gid] = 1
             self._obj_meta[name] = {
                 "body_id": bid,
                 "geom_id": gid,
@@ -285,10 +290,25 @@ class RoboticHandEnvV2(gym.Env):
 
         mass = float(self.np_random.uniform(*cfg["mass_kg"]))
         fric = float(self.np_random.uniform(*cfg["friction"]))
-        if self.np_random.random() < float(cfg.get("fragile_prob", 0.25)):
-            bf = float(self.np_random.uniform(*cfg["break_force_fragile_N"]))
-        else:
-            bf = float(self.np_random.uniform(*cfg["break_force_normal_N"]))
+        # P0.2: Feasibility-aware break_force >= 1.8 * F_need
+        f_need = (mass * 9.81 + 2.0) / (max(fric, 1e-3) * 3.0)
+        min_bf = 1.8 * f_need
+
+        def _draw_bf() -> float:
+            if self.np_random.random() < float(cfg.get("fragile_prob", 0.25)):
+                return float(self.np_random.uniform(*cfg["break_force_fragile_N"]))
+            return float(self.np_random.uniform(*cfg["break_force_normal_N"]))
+
+        bf = _draw_bf()
+        self._sample_count += 1
+        if bf < min_bf:
+            self._break_resampled_count += 1
+            for _ in range(20):
+                bf = _draw_bf()
+                if bf >= min_bf:
+                    break
+            if bf < min_bf:
+                bf = min_bf
         return size, mass, fric, bf
 
     def _compute_no_penetration_z(self, obj_geom_id: int, qpos_adr: int, xy: tuple[float, float]) -> float:
@@ -445,7 +465,8 @@ class RoboticHandEnvV2(gym.Env):
         smooth_pen = -0.02 * float(np.sum(np.square(action - self._prev_action)))
         action_l2 = -0.001 * float(np.sum(np.square(action)))
         forbid_pen = -0.25 * float(min(forbidden_force, 5.0))
-        f_need = float(self.model.body_mass[meta["body_id"]] * 9.81 * 2.0)
+        fric = max(float(self.model.geom_friction[obj_geom_id][0]), 1e-3)
+        f_need = float((self.model.body_mass[meta["body_id"]] * 9.81 + 2.0) / (fric * 3.0))
         excess_pen = -self.excess_force_weight * max(0.0, float(sum(forces.values())) - f_need)
         drop_pen = -10.0 if dropped else 0.0
         break_pen = -self.break_penalty if self._broken else 0.0
@@ -521,6 +542,11 @@ class RoboticHandEnvV2(gym.Env):
         req_obj = opts.get("object_type", self.object_type)
         if req_obj == "random":
             compat = MODE_OBJECT_COMPAT[self._active_grasp]
+            split_fams = self._split_cfg.get(self.split, {}).get("families")
+            if split_fams:
+                filtered = tuple(f for f in compat if f in split_fams)
+                if filtered:
+                    compat = filtered
             self._active_obj = compat[int(self.np_random.integers(0, len(compat)))]
         else:
             self._active_obj = req_obj
@@ -553,10 +579,13 @@ class RoboticHandEnvV2(gym.Env):
 
         ameta = self._obj_meta[self._active_obj]
         size, mass, fric, bf = self._sample_object_params(self._active_obj)
+        if "friction" in opts:
+            fric = float(opts["friction"])
         self._break_force = float(opts.get("break_force", bf))
         self.model.geom_size[ameta["geom_id"]] = size
         self.model.body_mass[ameta["body_id"]] = mass
         self.model.geom_friction[ameta["geom_id"]][0] = fric
+        self.model.geom_priority[ameta["geom_id"]] = 1
         # Scale diagonal inertia roughly with mass & size^2, then call mj_setConst
         r_eff = max(float(np.mean(size[size > 0])), 0.015)
         self.model.body_inertia[ameta["body_id"]] = np.full(3, 0.4 * mass * (r_eff ** 2))
