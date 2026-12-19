@@ -1,37 +1,47 @@
 """
-Train an RL policy (SAC or PPO) on RoboticHandEnv with:
-  - SAC 1:1 UTD ratio (gradient_steps = n_envs) and norm_reward=False
-  - Synced best_vec_normalize.pkl saved alongside best_model.zip
-  - Automatic "train until ball is held" feedback loop (--target-success)
-  - Parallel replicated hands (SubprocVecEnv) and TensorBoard logging
-
-Usage:
-    # Power grasp first (recommended curriculum) until >= 85% hold success:
-    python train.py --algo sac --n-envs 4 --grasp-mode power --timesteps 500000 --target-success 0.85
+Phase 1+ Training Script for robotic-hand-rl (MuJoCo + SB3 SAC / TD3 / PPO).
+Logs every run to runs/<timestamp>_<algo>_<seed>/ with config.json, TensorBoard,
+best_model.zip, and synced best_vecnormalize.pkl.
 """
 
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
+import json
+import os
 from pathlib import Path
+import subprocess
 import sys
+import time
 
+# Restrict worker BLAS/OMP threads before importing torch/numpy
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+
+import gymnasium as gym
+import mujoco
 import numpy as np
+import stable_baselines3 as sb3
+from stable_baselines3 import PPO, SAC, TD3
+from stable_baselines3.common.callbacks import CallbackList, CheckpointCallback, EvalCallback
+from stable_baselines3.common.monitor import Monitor
+from stable_baselines3.common.noise import NormalActionNoise
+from stable_baselines3.common.vec_env import (
+    DummyVecEnv,
+    SubprocVecEnv,
+    VecNormalize,
+    sync_envs_normalization,
+)
+import torch
 
 PROJECT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJECT_DIR))
 
-from stable_baselines3 import PPO, SAC
-from stable_baselines3.common.callbacks import CallbackList, CheckpointCallback, EvalCallback
-from stable_baselines3.common.monitor import Monitor
-from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecNormalize, sync_envs_normalization
-
-from envs.robotic_hand_env import GRASP_TECHNIQUES, RoboticHandEnv
-
 
 class SyncVecNormEvalCallback(EvalCallback):
-    """EvalCallback that syncs VecNormalize stats, saves best_vec_normalize.pkl,
-    and optionally stops training once target_success is held for N consecutive evals."""
+    """EvalCallback that syncs VecNormalize stats, saves best_vecnormalize.pkl
+    alongside best_model.zip, and supports optional target-success early stop."""
 
     def __init__(
         self,
@@ -65,9 +75,12 @@ class SyncVecNormEvalCallback(EvalCallback):
                 latest_sr = float(np.mean(self.evaluations_successes[-1]))
                 if latest_sr >= self.target_success:
                     self._streak += 1
-                    print(f"[Feedback Loop] Success={latest_sr:.0%} >= {self.target_success:.0%} (streak {self._streak}/{self.patience})")
+                    print(
+                        f"[Feedback Loop] Success={latest_sr:.0%} >= {self.target_success:.0%} "
+                        f"(streak {self._streak}/{self.patience})"
+                    )
                     if self._streak >= self.patience:
-                        print(f"[Feedback Loop] Target success held for {self.patience} consecutive evals! Stopping training.")
+                        print(f"[Feedback Loop] Target success held for {self.patience} evals! Stopping.")
                         return False
                 else:
                     self._streak = 0
@@ -75,9 +88,48 @@ class SyncVecNormEvalCallback(EvalCallback):
         return continue_training
 
 
-def make_env(seed: int, grasp_mode: str, render_mode: str | None = None):
+def get_git_hash() -> str:
+    try:
+        res = subprocess.run(
+            ["git", "-C", str(PROJECT_DIR), "rev-parse", "--short", "HEAD"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        return res.stdout.strip() if res.returncode == 0 else "unknown"
+    except Exception:
+        return "unknown"
+
+
+def make_env(
+    seed: int,
+    env_version: str,
+    grasp_mode: str,
+    privileged_contacts: bool = False,
+    object_type: str = "sphere",
+    max_tilt_deg: float = 0.0,
+    pulse_max: float = 0.0,
+    domain_rand: bool = False,
+):
     def _init():
-        env = RoboticHandEnv(object_type="sphere", grasp_mode=grasp_mode, render_mode=render_mode)
+        os.environ["OMP_NUM_THREADS"] = "1"
+        os.environ["MKL_NUM_THREADS"] = "1"
+        if env_version == "v2":
+            from envs.robotic_hand_env_v2 import RoboticHandEnvV2
+
+            pulse_range = (0.5, pulse_max) if pulse_max > 0 else (0.0, 0.0)
+            env = RoboticHandEnvV2(
+                object_type=object_type,
+                grasp_mode=grasp_mode,
+                privileged_contacts=privileged_contacts,
+                max_tilt_deg=max_tilt_deg,
+                pulse_range=pulse_range,
+                domain_rand=domain_rand,
+            )
+        else:
+            from envs.robotic_hand_env import RoboticHandEnv
+
+            env = RoboticHandEnv(object_type="sphere", grasp_mode=grasp_mode)
         env = Monitor(env)
         env.reset(seed=seed)
         return env
@@ -87,69 +139,166 @@ def make_env(seed: int, grasp_mode: str, render_mode: str | None = None):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train RL agent on RoboticHandEnv")
-    parser.add_argument("--algo", choices=["sac", "ppo"], default="sac")
-    parser.add_argument("--timesteps", type=int, default=500_000)
-    parser.add_argument("--n-envs", type=int, default=4, help="Number of parallel replicated hands")
-    parser.add_argument("--grasp-mode", choices=["random", *GRASP_TECHNIQUES], default="power")
-    parser.add_argument("--target-success", type=float, default=0.85, help="Stop once eval success >= target (set <=0 to disable)")
-    parser.add_argument("--patience", type=int, default=3, help="Consecutive evals meeting target_success before stopping")
+    parser.add_argument("--algo", choices=["sac", "td3", "ppo"], default="sac")
+    parser.add_argument("--env-version", choices=["v1", "v2"], default="v1")
+    parser.add_argument("--grasp-mode", default="power")
+    parser.add_argument("--n-envs", type=int, default=8)
+    parser.add_argument("--device", default="cpu")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--eval-freq", type=int, default=10_000, help="Total timesteps between evals")
-    parser.add_argument("--live-view", action="store_true", help="Open MuJoCo viewer during periodic eval")
+    parser.add_argument("--total-steps", type=int, default=20_000)
+    parser.add_argument("--utd", type=float, default=0.5, help="Updates-to-data ratio for SAC/TD3")
+    parser.add_argument("--eval-freq", type=int, default=25_000)
+    parser.add_argument("--eval-episodes", type=int, default=20)
+    parser.add_argument("--privileged-contacts", action="store_true")
+    parser.add_argument("--object-type", default="sphere")
+    parser.add_argument("--max-tilt-deg", type=float, default=0.0)
+    parser.add_argument("--pulse-max", type=float, default=0.0)
+    parser.add_argument("--domain-rand", action="store_true")
+    parser.add_argument("--target-success", type=float, default=0.0)
+    parser.add_argument("--patience", type=int, default=3)
+    parser.add_argument("--resume", type=Path, default=None, help="Resume from an existing run directory")
     args = parser.parse_args()
 
-    logs_dir = PROJECT_DIR / "logs"
-    models_dir = PROJECT_DIR / "models"
-    ckpt_dir = models_dir / "checkpoints"
-    logs_dir.mkdir(parents=True, exist_ok=True)
-    models_dir.mkdir(parents=True, exist_ok=True)
+    # Learner threads = 4 (workers use 1 thread each)
+    torch.set_num_threads(4)
+
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    run_dir = PROJECT_DIR / "runs" / f"{timestamp}_{args.algo}_s{args.seed}"
+    tb_dir = run_dir / "tb"
+    ckpt_dir = run_dir / "checkpoints"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    tb_dir.mkdir(parents=True, exist_ok=True)
     ckpt_dir.mkdir(parents=True, exist_ok=True)
 
-    env_fns = [make_env(args.seed + i, args.grasp_mode) for i in range(args.n_envs)]
-    vec_cls = SubprocVecEnv if args.n_envs > 1 else DummyVecEnv
-    train_env = vec_cls(env_fns)
-    # norm_reward=False so SAC replay buffer rewards stay stationary
-    train_env = VecNormalize(train_env, norm_obs=True, norm_reward=False, clip_obs=10.0)
+    config = {
+        **vars(args),
+        "git_hash": get_git_hash(),
+        "versions": {
+            "mujoco": mujoco.__version__,
+            "gymnasium": gym.__version__,
+            "stable_baselines3": sb3.__version__,
+            "torch": torch.__version__,
+            "numpy": np.__version__,
+        },
+        "gradient_steps": max(1, int(args.n_envs * args.utd)),
+    }
+    (run_dir / "config.json").write_text(json.dumps(config, indent=2, default=str), encoding="utf-8")
 
-    eval_render = "human" if args.live_view else None
-    eval_env = DummyVecEnv([make_env(args.seed + 1000, args.grasp_mode, render_mode=eval_render)])
+    env_fns = [
+        make_env(
+            args.seed + i,
+            args.env_version,
+            args.grasp_mode,
+            args.privileged_contacts,
+            args.object_type,
+            args.max_tilt_deg,
+            args.pulse_max,
+            args.domain_rand,
+        )
+        for i in range(args.n_envs)
+    ]
+    vec_cls = SubprocVecEnv if args.n_envs > 1 else DummyVecEnv
+    base_train_env = vec_cls(env_fns)
+
+    if args.resume is not None:
+        vn_file = args.resume / "final_vecnormalize.pkl"
+        if not vn_file.exists():
+            vn_file = args.resume / "best_vecnormalize.pkl"
+        train_env = VecNormalize.load(str(vn_file), base_train_env)
+        train_env.training = True
+        train_env.norm_reward = False
+    else:
+        train_env = VecNormalize(base_train_env, norm_obs=True, norm_reward=False, clip_obs=10.0)
+
+    eval_env = DummyVecEnv(
+        [
+            make_env(
+                args.seed + 1000,
+                args.env_version,
+                args.grasp_mode,
+                args.privileged_contacts,
+                args.object_type,
+                args.max_tilt_deg,
+                args.pulse_max,
+                args.domain_rand,
+            )
+        ]
+    )
     eval_env = VecNormalize(eval_env, norm_obs=True, norm_reward=False, training=False, clip_obs=10.0)
 
-    eval_freq_per_env = max(args.eval_freq // max(args.n_envs, 1), 1000)
+    eval_freq_per_env = max(args.eval_freq // max(args.n_envs, 1), 500)
     target_sr = args.target_success if args.target_success > 0 else None
-    eval_callback = SyncVecNormEvalCallback(
+    eval_cb = SyncVecNormEvalCallback(
         eval_env,
         train_env=train_env,
-        best_vecnorm_path=models_dir / "best_vec_normalize.pkl",
+        best_vecnorm_path=run_dir / "best_vecnormalize.pkl",
         target_success=target_sr,
         patience=args.patience,
-        best_model_save_path=str(models_dir),
-        log_path=str(logs_dir),
+        best_model_save_path=str(run_dir),
+        log_path=str(run_dir),
         eval_freq=eval_freq_per_env,
-        n_eval_episodes=5,
+        n_eval_episodes=args.eval_episodes,
         deterministic=True,
-        render=args.live_view,
+        render=False,
     )
-    ckpt_callback = CheckpointCallback(
+    ckpt_cb = CheckpointCallback(
         save_freq=max(eval_freq_per_env * 2, 5_000),
         save_path=str(ckpt_dir),
-        name_prefix=f"{args.algo}_hand",
+        name_prefix=f"{args.algo}_{args.env_version}",
         save_vecnormalize=True,
     )
 
-    if args.algo == "sac":
+    grad_steps = max(1, int(args.n_envs * args.utd))
+    policy_kwargs = dict(net_arch=[256, 256])
+    algo_cls = {"sac": SAC, "td3": TD3, "ppo": PPO}[args.algo]
+
+    if args.resume is not None:
+        m_file = args.resume / "final_model.zip"
+        if not m_file.exists():
+            m_file = args.resume / "best_model.zip"
+        model = algo_cls.load(
+            str(m_file),
+            env=train_env,
+            device=args.device,
+            tensorboard_log=str(tb_dir),
+        )
+    elif args.algo == "sac":
         model = SAC(
             "MlpPolicy",
             train_env,
             learning_rate=3e-4,
-            buffer_size=200_000,
+            buffer_size=1_000_000,
             batch_size=256,
             train_freq=1,
-            gradient_steps=args.n_envs,  # 1:1 UTD ratio
+            gradient_steps=grad_steps,
+            learning_starts=min(10_000, max(1_000, args.total_steps // 4)),
+            gamma=0.98,
             tau=0.005,
-            gamma=0.99,
-            learning_starts=2_000,
-            tensorboard_log=str(logs_dir),
+            ent_coef="auto",
+            policy_kwargs=policy_kwargs,
+            tensorboard_log=str(tb_dir),
+            device=args.device,
+            seed=args.seed,
+            verbose=1,
+        )
+    elif args.algo == "td3":
+        n_actions = train_env.action_space.shape[-1]
+        action_noise = NormalActionNoise(mean=np.zeros(n_actions), sigma=0.1 * np.ones(n_actions))
+        model = TD3(
+            "MlpPolicy",
+            train_env,
+            learning_rate=3e-4,
+            buffer_size=1_000_000,
+            batch_size=256,
+            train_freq=1,
+            gradient_steps=grad_steps,
+            learning_starts=min(10_000, max(1_000, args.total_steps // 4)),
+            gamma=0.98,
+            tau=0.005,
+            action_noise=action_noise,
+            policy_kwargs=policy_kwargs,
+            tensorboard_log=str(tb_dir),
+            device=args.device,
             seed=args.seed,
             verbose=1,
         )
@@ -159,30 +308,35 @@ def main() -> None:
             train_env,
             learning_rate=3e-4,
             n_steps=1024,
-            batch_size=128,
-            gamma=0.99,
-            tensorboard_log=str(logs_dir),
+            batch_size=256,
+            gamma=0.98,
+            policy_kwargs=policy_kwargs,
+            tensorboard_log=str(tb_dir),
+            device=args.device,
             seed=args.seed,
             verbose=1,
         )
 
     print(
-        f"Starting {args.algo.upper()} training | n_envs={args.n_envs} | "
-        f"grasp_mode={args.grasp_mode} | max_timesteps={args.timesteps:,} | "
-        f"target_success={target_sr}"
+        f"Starting {args.algo.upper()} ({args.env_version}) | n_envs={args.n_envs} | "
+        f"utd={args.utd} (grad_steps={grad_steps}) | total_steps={args.total_steps:,} | run_dir={run_dir.name}"
     )
+    t0 = time.perf_counter()
     model.learn(
-        total_timesteps=args.timesteps,
-        callback=CallbackList([eval_callback, ckpt_callback]),
-        tb_log_name=f"{args.algo}_{args.grasp_mode}_n{args.n_envs}",
+        total_timesteps=args.total_steps,
+        callback=CallbackList([eval_cb, ckpt_cb]),
+        tb_log_name="sac" if args.algo == "sac" else args.algo,
+        reset_num_timesteps=(args.resume is None),
         progress_bar=False,
     )
+    elapsed = time.perf_counter() - t0
+    sps = args.total_steps / max(elapsed, 1e-6)
+    print(f"Completed {args.total_steps:,} steps in {elapsed:.1f}s ({sps:.1f} env-steps/s)")
 
-    model.save(str(models_dir / "final_model"))
-    train_env.save(str(models_dir / "vec_normalize.pkl"))
+    model.save(str(run_dir / "final_model"))
+    train_env.save(str(run_dir / "final_vecnormalize.pkl"))
     train_env.close()
     eval_env.close()
-    print(f"Training complete! Saved models to {models_dir}")
 
 
 if __name__ == "__main__":

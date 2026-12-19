@@ -6,6 +6,7 @@ __pycache__/
 
 # Large training logs, checkpoints, and bundles
 logs/
+runs/
 models/checkpoints/
 saved_runs/
 rl_hand_project_colab.zip

@@ -1,0 +1,114 @@
+[
+  {
+    "policy": "open_hand",
+    "tilt_deg": 0.0,
+    "pulse_range": [
+      0.0,
+      0.0
+    ],
+    "episodes": 50,
+    "success_rate": 0.0,
+    "mean_max_hold_steps": 0.0,
+    "drop_rate": 0.0,
+    "mean_n_digits": 0.0,
+    "mean_normal_force_N": 0.0
+  },
+  {
+    "policy": "constant_close",
+    "tilt_deg": 0.0,
+    "pulse_range": [
+      0.0,
+      0.0
+    ],
+    "episodes": 50,
+    "success_rate": 0.0,
+    "mean_max_hold_steps": 0.0,
+    "drop_rate": 0.0,
+    "mean_n_digits": 2.0,
+    "mean_normal_force_N": 2.944
+  },
+  {
+    "policy": "ramp_close_t0_nopulse",
+    "tilt_deg": 0.0,
+    "pulse_range": [
+      0.0,
+      0.0
+    ],
+    "episodes": 50,
+    "success_rate": 1.0,
+    "mean_max_hold_steps": 54.84,
+    "drop_rate": 0.0,
+    "mean_n_digits": 3.0,
+    "mean_normal_force_N": 5.356
+  },
+  {
+    "policy": "ramp_close_t0_pulses",
+    "tilt_deg": 0.0,
+    "pulse_range": [
+      0.5,
+      2.0
+    ],
+    "episodes": 50,
+    "success_rate": 0.86,
+    "mean_max_hold_steps": 45.62,
+    "drop_rate": 0.12,
+    "mean_n_digits": 2.58,
+    "mean_normal_force_N": 4.72
+  },
+  {
+    "policy": "ramp_close_t90_nopulse",
+    "tilt_deg": 90.0,
+    "pulse_range": [
+      0.0,
+      0.0
+    ],
+    "episodes": 50,
+    "success_rate": 0.32,
+    "mean_max_hold_steps": 13.0,
+    "drop_rate": 0.68,
+    "mean_n_digits": 0.96,
+    "mean_normal_force_N": 2.005
+  },
+  {
+    "policy": "ramp_close_t90_pulses",
+    "tilt_deg": 90.0,
+    "pulse_range": [
+      0.5,
+      2.0
+    ],
+    "episodes": 50,
+    "success_rate": 0.28,
+    "mean_max_hold_steps": 11.36,
+    "drop_rate": 0.7,
+    "mean_n_digits": 0.9,
+    "mean_normal_force_N": 1.9
+  },
+  {
+    "policy": "ramp_close_t180_nopulse",
+    "tilt_deg": 180.0,
+    "pulse_range": [
+      0.0,
+      0.0
+    ],
+    "episodes": 50,
+    "success_rate": 0.0,
+    "mean_max_hold_steps": 0.0,
+    "drop_rate": 1.0,
+    "mean_n_digits": 0.04,
+    "mean_normal_force_N": 0.039
+  },
+  {
+    "policy": "ramp_close_t180_pulses",
+    "tilt_deg": 180.0,
+    "pulse_range": [
+      0.5,
+      2.0
+    ],
+    "episodes": 50,
+    "success_rate": 0.0,
+    "mean_max_hold_steps": 0.02,
+    "drop_rate": 1.0,
+    "mean_n_digits": 0.04,
+    "mean_normal_force_N": 0.023
+  }
+]

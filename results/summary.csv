@@ -1,0 +1,2 @@
+run,mode,episodes,success_rate,mean_return,mean_max_hold,drop_rate,mean_n_digits,mean_normal_force_N
+20261216_153321_sac_s42,power,20,0.0,-18.91,0.0,1.0,0.05,0.041
