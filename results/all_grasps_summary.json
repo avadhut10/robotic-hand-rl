@@ -1,0 +1,34 @@
+{
+  "power": {
+    "mean_return": 750.42,
+    "mean_length": 200.0,
+    "grasp_success_rate": 1.0,
+    "sustained_hold_rate": 1.0,
+    "model_path": "C:\\RL_Projects\\robotic-hand-rl\\models\\grasps\\power\\best_model.zip",
+    "vecnorm_path": "C:\\RL_Projects\\robotic-hand-rl\\models\\grasps\\power\\best_vec_normalize.pkl"
+  },
+  "tripod": {
+    "mean_return": 743.98,
+    "mean_length": 200.0,
+    "grasp_success_rate": 1.0,
+    "sustained_hold_rate": 1.0,
+    "model_path": "C:\\RL_Projects\\robotic-hand-rl\\models\\grasps\\tripod\\best_model.zip",
+    "vecnorm_path": "C:\\RL_Projects\\robotic-hand-rl\\models\\grasps\\tripod\\best_vec_normalize.pkl"
+  },
+  "pinch": {
+    "mean_return": 748.69,
+    "mean_length": 200.0,
+    "grasp_success_rate": 1.0,
+    "sustained_hold_rate": 1.0,
+    "model_path": "C:\\RL_Projects\\robotic-hand-rl\\models\\grasps\\pinch\\best_model.zip",
+    "vecnorm_path": "C:\\RL_Projects\\robotic-hand-rl\\models\\grasps\\pinch\\best_vec_normalize.pkl"
+  },
+  "lateral": {
+    "mean_return": 754.81,
+    "mean_length": 200.0,
+    "grasp_success_rate": 1.0,
+    "sustained_hold_rate": 1.0,
+    "model_path": "C:\\RL_Projects\\robotic-hand-rl\\models\\grasps\\lateral\\best_model.zip",
+    "vecnorm_path": "C:\\RL_Projects\\robotic-hand-rl\\models\\grasps\\lateral\\best_vec_normalize.pkl"
+  }
+}
