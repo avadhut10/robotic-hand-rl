@@ -1,0 +1,290 @@
+[
+  {
+    "episodes": 100,
+    "stable_grasp": 0.22,
+    "power_grasp": 0.11,
+    "broken": 0.02,
+    "dropped": 0.69,
+    "mean_hold_force_N": 1.415,
+    "force_margin_N": 8.636,
+    "by_family": {
+      "box": {
+        "n": 25,
+        "stable_grasp": 0.4,
+        "broken": 0.0,
+        "dropped": 0.44
+      },
+      "cylinder": {
+        "n": 22,
+        "stable_grasp": 0.1364,
+        "broken": 0.0,
+        "dropped": 0.7273
+      },
+      "ellipsoid": {
+        "n": 28,
+        "stable_grasp": 0.1429,
+        "broken": 0.0,
+        "dropped": 0.8571
+      },
+      "sphere": {
+        "n": 25,
+        "stable_grasp": 0.2,
+        "broken": 0.08,
+        "dropped": 0.72
+      }
+    },
+    "step": 50000
+  },
+  {
+    "episodes": 100,
+    "stable_grasp": 0.4,
+    "power_grasp": 0.38,
+    "broken": 0.05,
+    "dropped": 0.43,
+    "mean_hold_force_N": 4.715,
+    "force_margin_N": 7.447,
+    "by_family": {
+      "box": {
+        "n": 25,
+        "stable_grasp": 0.52,
+        "broken": 0.08,
+        "dropped": 0.12
+      },
+      "cylinder": {
+        "n": 22,
+        "stable_grasp": 0.2727,
+        "broken": 0.0,
+        "dropped": 0.5
+      },
+      "ellipsoid": {
+        "n": 28,
+        "stable_grasp": 0.3929,
+        "broken": 0.0714,
+        "dropped": 0.5
+      },
+      "sphere": {
+        "n": 25,
+        "stable_grasp": 0.4,
+        "broken": 0.04,
+        "dropped": 0.6
+      }
+    },
+    "step": 100000
+  },
+  {
+    "episodes": 100,
+    "stable_grasp": 0.35,
+    "power_grasp": 0.36,
+    "broken": 0.03,
+    "dropped": 0.42,
+    "mean_hold_force_N": 4.379,
+    "force_margin_N": 7.876,
+    "by_family": {
+      "box": {
+        "n": 25,
+        "stable_grasp": 0.48,
+        "broken": 0.08,
+        "dropped": 0.16
+      },
+      "cylinder": {
+        "n": 22,
+        "stable_grasp": 0.2273,
+        "broken": 0.0,
+        "dropped": 0.3636
+      },
+      "ellipsoid": {
+        "n": 28,
+        "stable_grasp": 0.3571,
+        "broken": 0.0357,
+        "dropped": 0.6071
+      },
+      "sphere": {
+        "n": 25,
+        "stable_grasp": 0.32,
+        "broken": 0.0,
+        "dropped": 0.52
+      }
+    },
+    "step": 150000
+  },
+  {
+    "episodes": 100,
+    "stable_grasp": 0.46,
+    "power_grasp": 0.46,
+    "broken": 0.05,
+    "dropped": 0.31,
+    "mean_hold_force_N": 6.299,
+    "force_margin_N": 7.034,
+    "by_family": {
+      "box": {
+        "n": 25,
+        "stable_grasp": 0.68,
+        "broken": 0.12,
+        "dropped": 0.0
+      },
+      "cylinder": {
+        "n": 22,
+        "stable_grasp": 0.3182,
+        "broken": 0.0455,
+        "dropped": 0.4545
+      },
+      "ellipsoid": {
+        "n": 28,
+        "stable_grasp": 0.3571,
+        "broken": 0.0357,
+        "dropped": 0.3929
+      },
+      "sphere": {
+        "n": 25,
+        "stable_grasp": 0.48,
+        "broken": 0.0,
+        "dropped": 0.4
+      }
+    },
+    "step": 200000
+  },
+  {
+    "episodes": 100,
+    "stable_grasp": 0.49,
+    "power_grasp": 0.46,
+    "broken": 0.06,
+    "dropped": 0.27,
+    "mean_hold_force_N": 6.398,
+    "force_margin_N": 6.64,
+    "by_family": {
+      "box": {
+        "n": 25,
+        "stable_grasp": 0.72,
+        "broken": 0.08,
+        "dropped": 0.0
+      },
+      "cylinder": {
+        "n": 22,
+        "stable_grasp": 0.3636,
+        "broken": 0.0,
+        "dropped": 0.4091
+      },
+      "ellipsoid": {
+        "n": 28,
+        "stable_grasp": 0.3929,
+        "broken": 0.1071,
+        "dropped": 0.3214
+      },
+      "sphere": {
+        "n": 25,
+        "stable_grasp": 0.48,
+        "broken": 0.04,
+        "dropped": 0.36
+      }
+    },
+    "step": 250000
+  },
+  {
+    "episodes": 100,
+    "stable_grasp": 0.45,
+    "power_grasp": 0.4,
+    "broken": 0.08,
+    "dropped": 0.35,
+    "mean_hold_force_N": 5.122,
+    "force_margin_N": 7.282,
+    "by_family": {
+      "box": {
+        "n": 25,
+        "stable_grasp": 0.52,
+        "broken": 0.2,
+        "dropped": 0.08
+      },
+      "cylinder": {
+        "n": 22,
+        "stable_grasp": 0.3182,
+        "broken": 0.0,
+        "dropped": 0.7273
+      },
+      "ellipsoid": {
+        "n": 28,
+        "stable_grasp": 0.3929,
+        "broken": 0.1071,
+        "dropped": 0.3214
+      },
+      "sphere": {
+        "n": 25,
+        "stable_grasp": 0.56,
+        "broken": 0.0,
+        "dropped": 0.32
+      }
+    },
+    "step": 300000
+  },
+  {
+    "episodes": 100,
+    "stable_grasp": 0.43,
+    "power_grasp": 0.47,
+    "broken": 0.05,
+    "dropped": 0.43,
+    "mean_hold_force_N": 5.215,
+    "force_margin_N": 7.474,
+    "by_family": {
+      "box": {
+        "n": 25,
+        "stable_grasp": 0.4,
+        "broken": 0.08,
+        "dropped": 0.12
+      },
+      "cylinder": {
+        "n": 22,
+        "stable_grasp": 0.3636,
+        "broken": 0.0,
+        "dropped": 0.7273
+      },
+      "ellipsoid": {
+        "n": 28,
+        "stable_grasp": 0.3214,
+        "broken": 0.0714,
+        "dropped": 0.5
+      },
+      "sphere": {
+        "n": 25,
+        "stable_grasp": 0.64,
+        "broken": 0.04,
+        "dropped": 0.4
+      }
+    },
+    "step": 350000
+  },
+  {
+    "episodes": 100,
+    "stable_grasp": 0.49,
+    "power_grasp": 0.46,
+    "broken": 0.06,
+    "dropped": 0.3,
+    "mean_hold_force_N": 5.5,
+    "force_margin_N": 7.107,
+    "by_family": {
+      "box": {
+        "n": 25,
+        "stable_grasp": 0.6,
+        "broken": 0.08,
+        "dropped": 0.12
+      },
+      "cylinder": {
+        "n": 22,
+        "stable_grasp": 0.4091,
+        "broken": 0.0,
+        "dropped": 0.4545
+      },
+      "ellipsoid": {
+        "n": 28,
+        "stable_grasp": 0.4286,
+        "broken": 0.0357,
+        "dropped": 0.3214
+      },
+      "sphere": {
+        "n": 25,
+        "stable_grasp": 0.52,
+        "broken": 0.12,
+        "dropped": 0.32
+      }
+    },
+    "step": 400000
+  }
+]
