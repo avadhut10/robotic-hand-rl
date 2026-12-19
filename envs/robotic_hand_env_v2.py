@@ -77,6 +77,59 @@ def contact_summary(
     return forces, palm, touching
 
 
+def has_force_closure(
+    model: mujoco.MjModel,
+    data: mujoco.MjData,
+    obj_geom_id: int,
+    min_force: float = 0.2,
+) -> bool:
+    """True if thumb and >=1 other digit satisfy 2-contact friction-cone force closure."""
+    pos_sum: dict[str, np.ndarray] = {}
+    nrm_sum: dict[str, np.ndarray] = {}
+    f_sum: dict[str, float] = {}
+    f6 = np.zeros(6)
+    for i in range(data.ncon):
+        c = data.contact[i]
+        if obj_geom_id not in (c.geom1, c.geom2):
+            continue
+        other = c.geom2 if c.geom1 == obj_geom_id else c.geom1
+        body = model.body(model.geom_bodyid[other]).name
+        digit = next((k for k in DIGITS if body.startswith(k)), None)
+        if digit is None:
+            continue
+        mujoco.mj_contactForce(model, data, i, f6)
+        fn = max(0.0, float(f6[0]))
+        if fn <= 1e-6:
+            continue
+        # MuJoCo contact normal points from geom1 -> geom2
+        n_into_obj = c.frame[:3].copy() if c.geom2 == obj_geom_id else -c.frame[:3].copy()
+        pos_sum[digit] = pos_sum.get(digit, np.zeros(3)) + fn * c.pos
+        nrm_sum[digit] = nrm_sum.get(digit, np.zeros(3)) + fn * n_into_obj
+        f_sum[digit] = f_sum.get(digit, 0.0) + fn
+
+    if f_sum.get("thumb", 0.0) < min_force:
+        return False
+    mu_eff = float(model.geom_friction[obj_geom_id][0])
+    cos_alpha = float(np.cos(np.arctan(max(mu_eff, 1e-4))))
+
+    p_t = pos_sum["thumb"] / f_sum["thumb"]
+    n_t = nrm_sum["thumb"] / (np.linalg.norm(nrm_sum["thumb"]) + 1e-8)
+
+    for d in ("index", "middle", "ring", "pinky"):
+        if f_sum.get(d, 0.0) < min_force:
+            continue
+        p_d = pos_sum[d] / f_sum[d]
+        n_d = nrm_sum[d] / (np.linalg.norm(nrm_sum[d]) + 1e-8)
+        u = p_d - p_t
+        dist = float(np.linalg.norm(u))
+        if dist < 1e-4:
+            continue
+        u /= dist
+        if float(np.dot(n_t, u)) >= cos_alpha and float(np.dot(n_d, -u)) >= cos_alpha:
+            return True
+    return False
+
+
 class RoboticHandEnvV2(gym.Env):
     metadata = {"render_modes": ["rgb_array"], "render_fps": 50}
 
@@ -228,6 +281,7 @@ class RoboticHandEnvV2(gym.Env):
         self._hold_forces: list[float] = []
         self._step_count = 0
         self._hold_steps = 0
+        self._stable_hold_steps = 0
         self._max_hold = 0
         self._target_ctrl = self._ctrl_low.copy()
         self._prev_action = np.zeros(self._n_actuators, dtype=np.float32)
@@ -442,14 +496,23 @@ class RoboticHandEnvV2(gym.Env):
         )
         reach = -float(np.clip(gaps.mean(), 0.0, 0.25)) * 10.0
 
+        stress_active = (self._target_tilt_deg == 0.0 and not self._pulse_events) or (self._step_count >= 65)
         grasp_true, req_digits, forbidden_force = self._evaluate_grasp(forces, palm_force)
-        if grasp_true and not dropped and not self._broken:
+        if stress_active and grasp_true and not dropped and not self._broken:
             self._hold_steps += 1
             self._hold_forces.append(float(sum(forces.values())))
-        else:
+        elif not stress_active or not grasp_true or dropped or self._broken:
             self._hold_steps = 0
         self._max_hold = max(self._max_hold, self._hold_steps)
-        is_success = (self._hold_steps >= 25) and (not self._broken)
+        power_grasp = (self._hold_steps >= 25) and (not self._broken)
+
+        fc_ok = has_force_closure(self.model, self.data, obj_geom_id, min_force=0.20)
+        if stress_active and fc_ok and not dropped and not self._broken:
+            self._stable_hold_steps += 1
+        else:
+            self._stable_hold_steps = 0
+        stable_grasp = (self._stable_hold_steps >= 25) and (not self._broken)
+        is_success = stable_grasp if (self._target_tilt_deg > 0.0 or self._pulse_events) else power_grasp
 
         contact_rew = 0.25 * float(req_digits)
         thumb_opp = 0.0
@@ -489,6 +552,10 @@ class RoboticHandEnvV2(gym.Env):
 
         info = {
             "is_success": is_success,
+            "power_grasp": power_grasp,
+            "stable_grasp": stable_grasp,
+            "force_closure": fc_ok,
+            "stable_hold_steps": self._stable_hold_steps,
             "grasp_true": grasp_true,
             "hold_steps": self._hold_steps,
             "max_hold": self._max_hold,
@@ -519,6 +586,7 @@ class RoboticHandEnvV2(gym.Env):
         mujoco.mj_resetData(self.model, self.data)
         self._step_count = 0
         self._hold_steps = 0
+        self._stable_hold_steps = 0
         self._max_hold = 0
         self._overload_steps = 0
         self._broken = False
