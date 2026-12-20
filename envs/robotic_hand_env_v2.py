@@ -155,6 +155,7 @@ class RoboticHandEnvV2(gym.Env):
         use_delta_actions: bool = True,
         excess_force_weight: float = 0.0,
         break_penalty: float = 10.0,
+        align_stable_grasp: bool = False,
     ) -> None:
         super().__init__()
         if object_type != "random" and object_type not in OBJECT_CONFIG:
@@ -184,6 +185,7 @@ class RoboticHandEnvV2(gym.Env):
         self.use_delta_actions = use_delta_actions
         self.excess_force_weight = excess_force_weight
         self.break_penalty = break_penalty
+        self.align_stable_grasp = align_stable_grasp
 
         self._split_cfg = {}
         if SPLIT_PATH.exists():
@@ -523,8 +525,12 @@ class RoboticHandEnvV2(gym.Env):
             denom = (np.linalg.norm(v_thumb) * np.linalg.norm(v_fingers)) + 1e-8
             thumb_opp = 0.25 * float(np.clip(-np.dot(v_thumb, v_fingers) / denom, -1.0, 1.0))
 
-        grasp_rew = 1.0 if grasp_true else 0.0
-        hold_rew = 0.025 * float(min(self._hold_steps, 25))
+        if self.align_stable_grasp:
+            grasp_rew = 1.0 if fc_ok else 0.0
+            hold_rew = 0.025 * float(min(self._stable_hold_steps, 25))
+        else:
+            grasp_rew = 1.0 if grasp_true else 0.0
+            hold_rew = 0.025 * float(min(self._hold_steps, 25))
         smooth_pen = -0.02 * float(np.sum(np.square(action - self._prev_action)))
         action_l2 = -0.001 * float(np.sum(np.square(action)))
         forbid_pen = -0.25 * float(min(forbidden_force, 5.0))
