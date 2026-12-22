@@ -1,0 +1,21 @@
+{
+  "target_success": 8000,
+  "attempted": 10029,
+  "succeeded": 8000,
+  "elapsed_s": 10247.33,
+  "k_configs": 64,
+  "act_force_limit": 0.4,
+  "counts_per_family": {
+    "box": 1898,
+    "cylinder": 1828,
+    "ellipsoid": 2115,
+    "sphere": 2159
+  },
+  "mean_stable_force_per_family": {
+    "box": 5.035,
+    "cylinder": 3.086,
+    "ellipsoid": 2.872,
+    "sphere": 2.981
+  },
+  "mean_stable_force_overall": 3.464
+}

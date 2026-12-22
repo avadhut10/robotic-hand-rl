@@ -1,0 +1,16 @@
+{
+  "elapsed_s": 547.06,
+  "oracle_strict": 0.935,
+  "best_single_constant_strict": 0.56,
+  "constant_close_strict": 0.38,
+  "bc_dagger_student": {
+    "episodes": 100,
+    "act_force_limit": 0.4,
+    "success_strict": 0.14,
+    "broken": 0.03,
+    "dropped": 0.51,
+    "unheld": 0.32,
+    "mean_stable_force_N": 2.81
+  },
+  "gate_c_passed": false
+}

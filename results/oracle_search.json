@@ -2,8 +2,8 @@
   "n_per_tilt": 200,
   "total_episodes": 800,
   "k_configs": 128,
-  "elapsed_s": 1145.81,
-  "oracle_overall": 0.9675,
+  "elapsed_s": 1034.32,
+  "oracle_overall": 0.935,
   "best_single_cfg_idx": 119,
   "best_single_cfg": [
     0.6000000238418579,
@@ -13,58 +13,58 @@
     0.800000011920929,
     1.0
   ],
-  "best_single_cfg_succ": 0.6425,
-  "mean_cfg_succ": 0.3472,
+  "best_single_cfg_succ": 0.52,
+  "mean_cfg_succ": 0.2556,
   "by_tilt": {
     "0": {
       "n": 200,
-      "oracle_succ": 0.985,
-      "best_single_cfg_succ": 0.715,
-      "mean_cfg_succ": 0.3557
+      "oracle_succ": 0.97,
+      "best_single_cfg_succ": 0.575,
+      "mean_cfg_succ": 0.2561
     },
     "45": {
       "n": 200,
-      "oracle_succ": 0.99,
-      "best_single_cfg_succ": 0.655,
-      "mean_cfg_succ": 0.3942
+      "oracle_succ": 0.965,
+      "best_single_cfg_succ": 0.535,
+      "mean_cfg_succ": 0.3039
     },
     "90": {
       "n": 200,
-      "oracle_succ": 0.955,
-      "best_single_cfg_succ": 0.67,
-      "mean_cfg_succ": 0.3512
+      "oracle_succ": 0.895,
+      "best_single_cfg_succ": 0.555,
+      "mean_cfg_succ": 0.2584
     },
     "135": {
       "n": 200,
-      "oracle_succ": 0.94,
-      "best_single_cfg_succ": 0.63,
-      "mean_cfg_succ": 0.2876
+      "oracle_succ": 0.91,
+      "best_single_cfg_succ": 0.505,
+      "mean_cfg_succ": 0.204
     }
   },
   "by_family": {
     "box": {
       "n": 191,
-      "oracle_succ": 0.9791,
-      "best_single_cfg_succ": 0.6126,
-      "mean_cfg_succ": 0.334
+      "oracle_succ": 0.9634,
+      "best_single_cfg_succ": 0.4031,
+      "mean_cfg_succ": 0.1938
     },
     "cylinder": {
       "n": 196,
-      "oracle_succ": 0.9235,
-      "best_single_cfg_succ": 0.5306,
-      "mean_cfg_succ": 0.2784
+      "oracle_succ": 0.8367,
+      "best_single_cfg_succ": 0.4133,
+      "mean_cfg_succ": 0.1882
     },
     "ellipsoid": {
       "n": 228,
-      "oracle_succ": 0.9781,
-      "best_single_cfg_succ": 0.7368,
-      "mean_cfg_succ": 0.3533
+      "oracle_succ": 0.9605,
+      "best_single_cfg_succ": 0.6535,
+      "mean_cfg_succ": 0.2871
     },
     "sphere": {
       "n": 185,
-      "oracle_succ": 0.9892,
-      "best_single_cfg_succ": 0.7946,
-      "mean_cfg_succ": 0.4261
+      "oracle_succ": 0.9784,
+      "best_single_cfg_succ": 0.7243,
+      "mean_cfg_succ": 0.352
     }
   },
   "gate_passed": true

@@ -1,0 +1,10 @@
+{
+  "elapsed_s": 873.95,
+  "n_objects": 400,
+  "episodes": 100,
+  "act_force_limit": 0.4,
+  "success_strict": 0.43,
+  "broken": 0.06,
+  "dropped": 0.24,
+  "unheld": 0.27
+}

@@ -1,0 +1,9 @@
+{
+  "episodes_checked": 300,
+  "fresh_reps_each": 3,
+  "total_rollouts": 900,
+  "strict_success": 0.8789,
+  "broken": 0.0,
+  "dropped": 0.0744,
+  "gate_b2_passed": true
+}
