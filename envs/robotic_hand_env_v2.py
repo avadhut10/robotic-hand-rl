@@ -156,6 +156,7 @@ class RoboticHandEnvV2(gym.Env):
         excess_force_weight: float = 0.0,
         break_penalty: float = 10.0,
         align_stable_grasp: bool = False,
+        spec: str = "full",
     ) -> None:
         super().__init__()
         if object_type != "random" and object_type not in OBJECT_CONFIG:
@@ -164,6 +165,13 @@ class RoboticHandEnvV2(gym.Env):
             raise ValueError(f"Invalid grasp_mode: {grasp_mode}")
         if split not in VALID_SPLITS:
             raise ValueError(f"Invalid split: {split}")
+        if spec not in ("full", "hw"):
+            raise ValueError(f"Invalid spec: {spec}")
+
+        if spec == "hw":
+            max_tilt_deg = min(max_tilt_deg, 90.0) if max_tilt_deg > 0.0 else 90.0
+            pulse_range = (0.0, 1.0)
+        self.spec = spec
 
         self.render_mode = render_mode
         self.max_episode_steps = max_episode_steps
@@ -348,10 +356,12 @@ class RoboticHandEnvV2(gym.Env):
             hz = float(self.np_random.uniform(*cfg["flat_half_z_m"]))
             size = np.array([hx, hz, hy], dtype=np.float64)
 
-        mass = float(self.np_random.uniform(*cfg["mass_kg"]))
+        mass_range = (0.020, 0.080) if self.spec == "hw" else cfg["mass_kg"]
+        mass = float(self.np_random.uniform(*mass_range))
         fric = float(self.np_random.uniform(*cfg["friction"]))
+        p_max = float(self.pulse_range[1]) if self.pulse_range[1] > 0.0 else 2.0
         # P0.2: Feasibility-aware break_force >= 1.8 * F_need
-        f_need = (mass * 9.81 + 2.0) / (max(fric, 1e-3) * 3.0)
+        f_need = (mass * 9.81 + p_max) / (max(fric, 1e-3) * 3.0)
         min_bf = 1.8 * f_need
 
         def _draw_bf() -> float:

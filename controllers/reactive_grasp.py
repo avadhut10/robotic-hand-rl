@@ -34,6 +34,7 @@ class ReactiveGraspController:
         deadband_rad: float = 0.015,
         f_touch: float = 0.30,
         use_teacher: bool = True,
+        params: dict[str, float] | None = None,
     ) -> None:
         self.ctrl_low = (DEFAULT_CTRL_LOW if ctrl_low is None else np.asarray(ctrl_low, dtype=np.float32)).copy()
         self.ctrl_high = (DEFAULT_CTRL_HIGH if ctrl_high is None else np.asarray(ctrl_high, dtype=np.float32)).copy()
@@ -41,6 +42,7 @@ class ReactiveGraspController:
         self.deadband_rad = float(deadband_rad)
         self.f_touch = float(f_touch)
         self.use_teacher = bool(use_teacher)
+        self.params = params or {}
 
         self._step = 0
         self._q_cmd = self.ctrl_low.copy()
@@ -97,25 +99,36 @@ class ReactiveGraspController:
                 digit_forces = np.zeros(5, dtype=np.float32)
             vel_norm = 0.0
 
-        # Per-digit safety cap and total hold force target
-        f_cap = max(0.65, break_force * 0.48)
-        f_hard = max(0.90, break_force * 0.65)
-        k_slip = 3.5 / max(fric, 0.5)
-        f_target_total = max(4.0, mass * 9.81 * min(k_slip, 5.0))
-        if vel_norm > 0.035 and self._step > 20:
-            f_target_total = max(f_target_total, mass * 9.81 * 6.0 + 1.5)
-        f_target_total = min(f_target_total, f_cap * max(1, len(active_digits)) * 0.80)
+        p = self.params
+        f_cap_frac = float(p.get("f_cap_frac", 0.48))
+        load_gain = float(p.get("load_gain", 3.5))
+        slip_gain = float(p.get("slip_gain", 1.5))
 
-        # Thumb abduction (actuator 0): 1.20 for round (sphere/cylinder), 0.95 for box/ellipsoid
-        abd_target = 0.55 if grasp_mode in ("lateral", "pinch") else (float(self.ctrl_high[0]) if is_round else 0.95)
+        # Per-digit safety cap and total hold force target
+        f_cap = max(0.65, break_force * f_cap_frac)
+        f_hard = max(0.90, break_force * min(0.85, f_cap_frac + 0.17))
+        k_slip = load_gain / max(fric, 0.5)
+        f_target_total = max(3.5, mass * 9.81 * min(k_slip, 6.0))
+        if vel_norm > 0.035 and self._step > 20:
+            f_target_total = max(f_target_total, mass * 9.81 * (load_gain + slip_gain) + slip_gain)
+        f_target_total = min(f_target_total, f_cap * max(1, len(active_digits)) * 0.85)
+
+        # Thumb abduction (actuator 0)
+        abd_round = float(p.get("abd_round", float(self.ctrl_high[0])))
+        abd_box = float(p.get("abd_box", 0.95))
+        abd_target = 0.55 if grasp_mode in ("lateral", "pinch") else (abd_round if is_round else abd_box)
         if self._q_des[0] < abd_target:
             self._q_des[0] = min(abd_target, self._q_des[0] + 0.060)
+        elif self._q_des[0] > abd_target:
+            self._q_des[0] = max(abd_target, self._q_des[0] - 0.060)
 
         total_active_force = float(sum(digit_forces[i] for i, d in enumerate(DIGITS) if d in active_digits))
         n_contacting = sum(1 for i, d in enumerate(DIGITS) if d in active_digits and digit_forces[i] >= 0.25)
-        any_overload = float(np.max(digit_forces)) > f_hard
-        approach_speed = 0.036 if break_force < 6.0 else 0.060
-        f_lock = min(0.95, f_cap * 0.70)
+        approach_speed = 0.036 if break_force < 6.0 else float(p.get("approach_speed", 0.060))
+        f_lock = min(float(p.get("f_lock", 0.95)), f_cap * 0.70)
+        thumb_delay = int(round(p.get("thumb_delay", 3)))
+        index_mid_delay = int(round(p.get("index_mid_delay", 12)))
+        squeeze_step = float(p.get("squeeze_step", 0.025))
 
         for d_idx, d_name in enumerate(DIGITS):
             act_idx = d_idx + 1  # thumb_flex=1, index=2, middle=3, ring=4, pinky=5
@@ -127,10 +140,9 @@ class ReactiveGraspController:
             if f_i >= f_lock:
                 self._contacted[d_idx] = True
 
-            # Stage 1: Ring/pinky cradle immediately from s=0; thumb_flex starts at s=3; index/middle at s=12
-            if d_idx == 0 and self._step < 3:
+            if d_idx == 0 and self._step < thumb_delay:
                 continue
-            if d_idx in (1, 2) and self._step < 12:
+            if d_idx in (1, 2) and self._step < index_mid_delay:
                 continue
 
             if f_i > f_hard:
@@ -141,7 +153,7 @@ class ReactiveGraspController:
                 self._q_des[act_idx] = min(self.ctrl_high[act_idx], self._q_des[act_idx] + approach_speed)
             else:
                 if (total_active_force < f_target_total or (vel_norm > 0.035 and n_contacting >= 2)) and f_i < f_cap * 0.85:
-                    self._q_des[act_idx] = min(self.ctrl_high[act_idx], self._q_des[act_idx] + 0.025)
+                    self._q_des[act_idx] = min(self.ctrl_high[act_idx], self._q_des[act_idx] + squeeze_step)
 
         action = np.clip((self._q_des - self._q_cmd) / self.delta_scale, -1.0, 1.0).astype(np.float32)
         self._simulate_env_cmd_update(action)
