@@ -285,6 +285,10 @@ class RoboticHandEnvV2(gym.Env):
         self._hold_steps = 0
         self._stable_hold_steps = 0
         self._max_hold = 0
+        self._ever_dropped = False
+        self._stable_forces = []
+        self._ever_dropped = False
+        self._stable_forces: list[float] = []
         self._target_ctrl = self._ctrl_low.copy()
         self._prev_action = np.zeros(self._n_actuators, dtype=np.float32)
         self._last_raw_forces = np.zeros(5, dtype=np.float32)
@@ -479,6 +483,8 @@ class RoboticHandEnvV2(gym.Env):
         palm_pos = self.data.site_xpos[self._palm_site_id]
         dist_from_palm = float(np.linalg.norm(obj_pos - palm_pos))
         dropped = dist_from_palm > 0.08
+        if dropped:
+            self._ever_dropped = True
 
         # A4: Fragility check (any single digit > break_force for >= 3 consecutive steps)
         max_digit_f = max(forces.values())
@@ -509,11 +515,14 @@ class RoboticHandEnvV2(gym.Env):
         power_grasp = (self._hold_steps >= 25) and (not self._broken)
 
         fc_ok = has_force_closure(self.model, self.data, obj_geom_id, min_force=0.20)
+        if fc_ok and not dropped and not self._broken:
+            self._stable_forces.append(float(sum(forces.values())))
         if stress_active and fc_ok and not dropped and not self._broken:
             self._stable_hold_steps += 1
         else:
             self._stable_hold_steps = 0
         stable_grasp = (self._stable_hold_steps >= 25) and (not self._broken)
+        success_strict = bool((self._stable_hold_steps >= 25) and (not self._ever_dropped) and (not self._broken))
         is_success = stable_grasp if (self._target_tilt_deg > 0.0 or self._pulse_events) else power_grasp
 
         contact_rew = 0.25 * float(req_digits)
@@ -560,6 +569,8 @@ class RoboticHandEnvV2(gym.Env):
             "is_success": is_success,
             "power_grasp": power_grasp,
             "stable_grasp": stable_grasp,
+            "success_strict": success_strict,
+            "ever_dropped": self._ever_dropped,
             "force_closure": fc_ok,
             "stable_hold_steps": self._stable_hold_steps,
             "grasp_true": grasp_true,
@@ -569,6 +580,7 @@ class RoboticHandEnvV2(gym.Env):
             "touching": touching,
             "total_normal_force": float(sum(forces.values())),
             "mean_hold_force": float(np.mean(self._hold_forces)) if self._hold_forces else 0.0,
+            "mean_stable_force": float(np.mean(self._stable_forces)) if self._stable_forces else 0.0,
             "peak_force": float(self._peak_force),
             "break_force": float(self._break_force),
             "force_margin": float(self._break_force - self._peak_force),
@@ -594,6 +606,10 @@ class RoboticHandEnvV2(gym.Env):
         self._hold_steps = 0
         self._stable_hold_steps = 0
         self._max_hold = 0
+        self._ever_dropped = False
+        self._stable_forces = []
+        self._ever_dropped = False
+        self._stable_forces: list[float] = []
         self._overload_steps = 0
         self._broken = False
         self._peak_force = 0.0
@@ -745,6 +761,21 @@ class RoboticHandEnvV2(gym.Env):
         self._prev_action = action.copy()
         truncated = self._step_count >= self.max_episode_steps
         return obs, reward, terminated, truncated, info
+
+    def resample_disturbances(self, rng: np.random.Generator) -> None:
+        """Override pulse_events and obs/action delays with fresh random draws."""
+        self._pulse_events = []
+        p_low, p_high = self.pulse_range
+        if p_high > 0.0:
+            n_pulses = int(rng.integers(1, 3))
+            for _ in range(n_pulses):
+                start = int(rng.integers(40, max(45, self.max_episode_steps - 35)))
+                mag = float(rng.uniform(p_low, p_high))
+                vec = rng.normal(size=3)
+                vec /= np.linalg.norm(vec) + 1e-8
+                self._pulse_events.append((start, start + 5, mag * vec))
+        self._obs_delay = int(rng.integers(0, 3)) if self.domain_rand else 0
+        self._action_delay = int(rng.integers(0, 3)) if self.domain_rand else 0
 
     def render(self) -> np.ndarray | None:
         if self.render_mode == "rgb_array":

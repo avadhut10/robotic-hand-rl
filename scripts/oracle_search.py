@@ -70,30 +70,26 @@ def rollout_config(
     """Run one episode ramping from open (-1) to target cfg in [-1, 1]^6."""
     _, info = env.reset(seed=seed, options={"tilt_deg": tilt_deg})
     fam = info["object_type"]
-    ep_st, ep_b, ep_d = False, False, False
     last_info = info
     for s in range(env.max_episode_steps):
         alpha = min(1.0, (s + 1) / float(ramp_steps))
         act = (-1.0 + alpha * (cfg + 1.0)).astype(np.float32)
         _, _, t, tr, info = env.step(act)
-        ep_st = ep_st or bool(info["stable_grasp"])
-        ep_b = ep_b or bool(info["broken"])
-        ep_d = ep_d or bool(info["dropped"])
         last_info = info
         if t or tr:
             break
     return (
-        ep_st and not ep_b,
-        ep_b,
-        ep_d,
+        bool(last_info.get("success_strict", False)),
+        bool(last_info.get("broken", False)),
+        bool(last_info.get("ever_dropped", False)),
         float(last_info.get("peak_force", 0.0)),
-        float(last_info.get("mean_hold_force", 0.0)),
+        float(last_info.get("mean_stable_force", 0.0)),
         fam,
     )
 
 
 def _worker_eval(job: tuple) -> list[dict]:
-    worker_id, episodes_for_worker, configs, pulse_max = job
+    worker_id, episodes_for_worker, configs, pulse_max, act_force_limit = job
     env = RoboticHandEnvV2(
         object_type="random",
         grasp_mode="power",
@@ -104,6 +100,7 @@ def _worker_eval(job: tuple) -> list[dict]:
         use_delta_actions=False,
         max_tilt_deg=135.0,
         pulse_range=(0.5, pulse_max) if pulse_max > 0 else (0.0, 0.0),
+        act_force_limit=act_force_limit,
     )
     out = []
     for seed, tilt in episodes_for_worker:
@@ -143,6 +140,7 @@ def main() -> None:
     parser.add_argument("--k-configs", type=int, default=128)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--pulse-max", type=float, default=2.0)
+    parser.add_argument("--act-force-limit", type=float, default=0.40)
     parser.add_argument("--out", type=str, default=str(PROJECT_DIR / "results" / "oracle_search.json"))
     args = parser.parse_args()
 
@@ -151,7 +149,7 @@ def main() -> None:
     all_episodes = [(70000 + ti * 1000 + i, t) for ti, t in enumerate(tilts) for i in range(args.n_per_tilt)]
 
     chunks = [all_episodes[w::args.workers] for w in range(args.workers)]
-    jobs = [(w, chunks[w], configs, args.pulse_max) for w in range(args.workers) if chunks[w]]
+    jobs = [(w, chunks[w], configs, args.pulse_max, args.act_force_limit) for w in range(args.workers) if chunks[w]]
 
     t0 = time.perf_counter()
     if len(jobs) == 1:
