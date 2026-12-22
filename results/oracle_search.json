@@ -1,0 +1,71 @@
+{
+  "n_per_tilt": 200,
+  "total_episodes": 800,
+  "k_configs": 128,
+  "elapsed_s": 1145.81,
+  "oracle_overall": 0.9675,
+  "best_single_cfg_idx": 119,
+  "best_single_cfg": [
+    0.6000000238418579,
+    -0.20000000298023224,
+    0.800000011920929,
+    -0.20000000298023224,
+    0.800000011920929,
+    1.0
+  ],
+  "best_single_cfg_succ": 0.6425,
+  "mean_cfg_succ": 0.3472,
+  "by_tilt": {
+    "0": {
+      "n": 200,
+      "oracle_succ": 0.985,
+      "best_single_cfg_succ": 0.715,
+      "mean_cfg_succ": 0.3557
+    },
+    "45": {
+      "n": 200,
+      "oracle_succ": 0.99,
+      "best_single_cfg_succ": 0.655,
+      "mean_cfg_succ": 0.3942
+    },
+    "90": {
+      "n": 200,
+      "oracle_succ": 0.955,
+      "best_single_cfg_succ": 0.67,
+      "mean_cfg_succ": 0.3512
+    },
+    "135": {
+      "n": 200,
+      "oracle_succ": 0.94,
+      "best_single_cfg_succ": 0.63,
+      "mean_cfg_succ": 0.2876
+    }
+  },
+  "by_family": {
+    "box": {
+      "n": 191,
+      "oracle_succ": 0.9791,
+      "best_single_cfg_succ": 0.6126,
+      "mean_cfg_succ": 0.334
+    },
+    "cylinder": {
+      "n": 196,
+      "oracle_succ": 0.9235,
+      "best_single_cfg_succ": 0.5306,
+      "mean_cfg_succ": 0.2784
+    },
+    "ellipsoid": {
+      "n": 228,
+      "oracle_succ": 0.9781,
+      "best_single_cfg_succ": 0.7368,
+      "mean_cfg_succ": 0.3533
+    },
+    "sphere": {
+      "n": 185,
+      "oracle_succ": 0.9892,
+      "best_single_cfg_succ": 0.7946,
+      "mean_cfg_succ": 0.4261
+    }
+  },
+  "gate_passed": true
+}

@@ -1,0 +1,20 @@
+{
+  "target_success": 20000,
+  "attempted": 24093,
+  "succeeded": 20000,
+  "elapsed_s": 19147.28,
+  "k_configs": 64,
+  "counts_per_family": {
+    "box": 5015,
+    "cylinder": 4767,
+    "ellipsoid": 5059,
+    "sphere": 5159
+  },
+  "mean_hold_force_per_family": {
+    "box": 1.137,
+    "cylinder": 0.584,
+    "ellipsoid": 0.351,
+    "sphere": 0.382
+  },
+  "mean_hold_force_overall": 0.611
+}

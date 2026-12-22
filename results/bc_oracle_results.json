@@ -1,0 +1,15 @@
+{
+  "elapsed_s": 727.64,
+  "oracle_overall": 0.9675,
+  "best_single_constant": 0.6425,
+  "constant_close_train_stable_grasp": 0.56,
+  "bc_student": {
+    "episodes": 100,
+    "stable_grasp": 0.58,
+    "power_grasp": 0.32,
+    "broken": 0.11,
+    "dropped": 0.38,
+    "mean_hold_force_N": 4.308
+  },
+  "gate_c_passed": false
+}
